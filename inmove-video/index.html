@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>InMove — video rappresentativo (voli e aeroporti)</title>
+<style>
+:root{
+  --navy:#0A0F1F; --ink:#0F1428; --cream:#F6F1E7;
+  --blue:#2F6BFF; --blue2:#6E98FF; --orange:#FF7A1A; --orange2:#FFA25C;
+  --green:#1FBF75; --red:#FF4D4F; --teal:#12B5A6; --yellow:#FFC23D;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+body{font-family:"Inter",sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum","cv11"}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.scene{position:absolute;inset:0;opacity:0;overflow:hidden}
+.dark{color:#fff;background:
+  radial-gradient(1100px 900px at 15% 5%,rgba(47,107,255,.30),transparent 60%),
+  radial-gradient(900px 800px at 95% 100%,rgba(255,122,26,.16),transparent 62%),
+  linear-gradient(180deg,#0C1328 0%,#070B17 100%)}
+.light{color:var(--ink);background:
+  radial-gradient(1000px 800px at 10% 0%,rgba(47,107,255,.10),transparent 60%),
+  radial-gradient(900px 900px at 100% 100%,rgba(255,122,26,.13),transparent 60%),
+  var(--cream)}
+.glow{position:absolute;border-radius:50%;filter:blur(40px);pointer-events:none}
+.pt{position:absolute;border-radius:5px}
+.a{opacity:0}
+.abs{position:absolute}
+
+/* header */
+.hdr{position:absolute;left:0;right:0;top:0;height:200px}
+.prog{position:absolute;left:60px;right:60px;top:58px;height:6px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden}
+.light .prog{background:rgba(15,20,40,.10)}
+.prog i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--orange))}
+.brand{position:absolute;top:100px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px;font:800 36px "Inter Display";letter-spacing:-.02em}
+.brand svg{width:42px;height:50px}
+.url{position:absolute;top:110px;left:64px;font:500 24px Inter;opacity:.5;letter-spacing:.01em}
+.chap{position:absolute;top:110px;right:64px;font:600 24px Inter;opacity:.5;letter-spacing:.04em}
+
+/* headline */
+.kick{position:absolute;top:258px;left:0;right:0;text-align:center;font:700 25px Inter;letter-spacing:.26em;text-transform:uppercase}
+.dark .kick{color:var(--blue2)} .light .kick{color:var(--blue)}
+.kick b{display:inline-block;width:34px;height:3px;vertical-align:middle;margin:0 18px 5px;border-radius:2px;background:currentColor;opacity:.6}
+.hl{position:absolute;top:312px;left:70px;right:70px;text-align:center;font:800 96px/1.04 "Inter Display";letter-spacing:-.035em;word-spacing:.05em}
+.hl .w{display:inline-block;white-space:pre}
+.c-b{background:linear-gradient(100deg,#2F6BFF,#6E98FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dark .c-b{background:linear-gradient(100deg,#5B8CFF,#9DBBFF);-webkit-background-clip:text;background-clip:text}
+.c-o{background:linear-gradient(100deg,#FF6A00,#FFA25C);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* cards */
+.card{position:absolute;border-radius:44px}
+.light .card,.card.white{background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px rgba(15,20,40,.06),0 2px 4px rgba(15,20,40,.04),0 40px 80px -30px rgba(15,20,40,.30)}
+.dark .card:not(.white){background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.035));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.12),0 0 0 1.5px rgba(255,255,255,.08),0 50px 90px -30px rgba(0,0,0,.7)}
+.lbl{font:700 21px Inter;letter-spacing:.16em;text-transform:uppercase;opacity:.5}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:10px 22px;border-radius:999px;font:700 24px Inter;white-space:nowrap}
+.step{background:var(--yellow);color:#2A1E00}
+.ico{display:inline-flex;align-items:center;justify-content:center;border-radius:28px;color:#fff}
+.ico svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg.i{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.g-blue{background:linear-gradient(145deg,#4C82FF,#1F55E6)}
+.g-orange{background:linear-gradient(145deg,#FF9A45,#F2640A)}
+.g-teal{background:linear-gradient(145deg,#2CCFBF,#0B9488)}
+.g-yellow{background:linear-gradient(145deg,#FFC84D,#F2A100)}
+.g-green{background:linear-gradient(145deg,#3ED68E,#139E5E)}
+.g-red{background:linear-gradient(145deg,#FF6B6B,#E0283A)}
+.btn{position:absolute;display:flex;align-items:center;justify-content:center;gap:14px;border-radius:999px;font:700 34px Inter;color:#fff}
+.num{font-family:"Inter Display";font-weight:800;letter-spacing:-.03em}
+
+/* pixel transition */
+#px{position:absolute;inset:0;pointer-events:none;z-index:50}
+#px i{position:absolute;width:136px;height:136px;transform:scale(0);border-radius:18px}
+#grain{position:absolute;inset:-100px;z-index:60;pointer-events:none;opacity:.06;mix-blend-mode:overlay}
+#vig{position:absolute;inset:0;z-index:59;pointer-events:none;background:radial-gradient(130% 90% at 50% 45%,transparent 60%,rgba(0,0,0,.22) 100%)}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+
+<script>
+/* =========================================================
+   Icons (Lucide-style, ISC) + logo
+   ========================================================= */
+const IC={
+ bus:'<path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>',
+ train:'<path d="M8 3.1V7a4 4 0 0 0 8 0V3.1"/><path d="m9 15-1-1"/><path d="m15 15 1-1"/><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z"/><path d="m8 19-2 3"/><path d="m16 19 2 3"/>',
+ bike:'<circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/>',
+ scooter:'<circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 18h9"/><path d="M19 15.5 15.5 4H12"/>',
+ map:'<polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/>',
+ ticket:'<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>',
+ plane:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+ alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+ card:'<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>',
+ leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+ wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+ coffee:'<path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>',
+ news:'<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>',
+ pill:'<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>',
+ bag:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+ car:'<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+ nav:'<polygon points="3 11 22 2 13 21 11 13 3 11"/>',
+ spark:'<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>',
+ arrow:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+ zap:'<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+ walk:'<circle cx="13" cy="4" r="2"/><path d="m9 20 3-6 3 3v4"/><path d="m6 12 3-4 4-1 3 3 3 1"/>',
+ pin:'<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+ x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+};
+const ic=(n,s=40,w=2.2,extra='')=>`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" style="stroke-width:${w}" ${extra}>${IC[n]}</svg>`;
+let LOGO_N=0;
+function logo(w){
+  const id='lg'+(LOGO_N++);
+  return `<svg viewBox="0 0 100 122" width="${w}" height="${w*1.22}" style="overflow:visible">
+  <defs><clipPath id="${id}"><path d="M50 8C27 8 9 26 9 48c0 25 27 47 41 66 14-19 41-41 41-66C91 26 73 8 50 8Z"/></clipPath>
+  <linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B86F0"/><stop offset="1" stop-color="#1D5FCC"/></linearGradient></defs>
+  <path d="M50 8C27 8 9 26 9 48c0 25 27 47 41 66 14-19 41-41 41-66C91 26 73 8 50 8Z" fill="url(#${id}g)"/>
+  <g clip-path="url(#${id})">
+    <path d="M52 50 68 25 88 50Z" fill="#fff"/>
+    <path d="M58 41 63.5 37.5 68 42 73 36.5 79 41 88 50 52 50Z" fill="#2A75E0"/>
+    <path d="M14 80C34 72 50 74 46 84 41 96 44 104 52 118" fill="none" stroke="#0B1020" stroke-width="10" stroke-linecap="round"/>
+    <path d="M14 80C34 72 50 74 46 84 41 96 44 104 52 118" fill="none" stroke="#FF7A1A" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text x="30" y="66" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="31" fill="#fff" stroke="#0B1020" stroke-width="1.2" paint-order="stroke">M</text>
+  <path d="M50 8C27 8 9 26 9 48c0 25 27 47 41 66 14-19 41-41 41-66C91 26 73 8 50 8Z" fill="none" stroke="#0B1020" stroke-width="5"/>
+  <g transform="translate(86 14) rotate(45)"><path d="M0-11C5-6 5 3 0 9-5 3-5-6 0-11Z" fill="#FF7A1A" stroke="#0B1020" stroke-width="2.4"/><circle cx="0" cy="-2" r="2" fill="#fff"/></g>
+  </svg>`;
+}
+
+/* =========================================================
+   Timeline engine: Web Animations scrubbed deterministically
+   ========================================================= */
+const stage=document.getElementById('stage');
+const HOOKS=[];
+const EO='cubic-bezier(.22,1,.36,1)', EB='cubic-bezier(.34,1.56,.64,1)', EIO='cubic-bezier(.65,0,.35,1)';
+function els(x,root=document){return typeof x==='string'?[...root.querySelectorAll(x)]:(x instanceof Element?[x]:[...x])}
+function A(x,kf,t,d,ease=EO,opt={}){els(x).forEach((e,i)=>e.animate(kf,Object.assign({delay:(t+(opt.stagger||0)*i)*1000,duration:d*1000,easing:ease,fill:'forwards'},opt.o||{})))}
+const inUp=(x,t,d=.8,dy=50,st=0)=>A(x,[{opacity:0,transform:`translateY(${dy}px)`,filter:'blur(10px)'},{opacity:1,transform:'none',filter:'blur(0)'}],t,d,EO,{stagger:st});
+const pop=(x,t,d=.6,st=0,from=.4)=>A(x,[{opacity:0,transform:`scale(${from})`},{opacity:1,transform:'scale(1)'}],t,d,EB,{stagger:st});
+const fadeIn=(x,t,d=.5)=>A(x,[{opacity:0},{opacity:1}],t,d);
+const fadeOut=(x,t,d=.4,to=0)=>A(x,[{opacity:1},{opacity:to}],t,d);
+const outUp=(x,t,d=.45)=>A(x,[{opacity:1,transform:'none',filter:'blur(0)'},{opacity:0,transform:'translateY(-40px)',filter:'blur(10px)'}],t,d,'cubic-bezier(.55,0,1,.45)');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const easeOut=x=>1-Math.pow(1-x,3), easeIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+function rnd(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+function H(html){const d=document.createElement('div');d.innerHTML=html.trim();return d.firstElementChild}
+
+const TOTAL=71.8;
+let SCN=0;
+function scene(theme,t0,t1,{kick='',chap='',brand=true,inMode='fade',outMode='fade'}={}){
+  const s=H(`<div class="scene ${theme}"></div>`);
+  stage.appendChild(s);
+  const r=rnd(1000+SCN*77); SCN++;
+  // ambient glows
+  const g1=H(`<div class="glow" style="width:700px;height:700px;left:-200px;top:300px;background:${theme==='dark'?'rgba(47,107,255,.16)':'rgba(47,107,255,.07)'}"></div>`);
+  const g2=H(`<div class="glow" style="width:600px;height:600px;right:-200px;top:1100px;background:${theme==='dark'?'rgba(255,122,26,.10)':'rgba(255,122,26,.08)'}"></div>`);
+  s.append(g1,g2);
+  A(g1,[{transform:'translate(0,0)'},{transform:'translate(160px,-120px)'}],t0-.5,t1-t0+1,'linear');
+  A(g2,[{transform:'translate(0,0)'},{transform:'translate(-140px,-160px)'}],t0-.5,t1-t0+1,'linear');
+  // brand pixel particles
+  for(let i=0;i<16;i++){
+    const sz=8+r()*18, col=r()<.6?'#2F6BFF':'#FF7A1A';
+    const p=H(`<div class="pt" style="width:${sz}px;height:${sz}px;left:${r()*1040}px;top:${200+r()*1650}px;background:${col};opacity:${theme==='dark'?.18+r()*.35:.15+r()*.3};border-radius:${sz*.25}px"></div>`);
+    s.appendChild(p);
+    A(p,[{transform:'translateY(0) rotate(0deg)'},{transform:`translateY(${-60-r()*120}px) rotate(${(r()-.5)*90}deg)`}],t0-.5,t1-t0+1,'linear');
+  }
+  // header
+  const hd=H(`<div class="hdr"><div class="prog"><i></i></div>${brand?`<div class="brand">${logo(42)}<span>InMove</span></div>`:''}<div class="url">inmove.app</div>${chap?`<div class="chap">${chap}</div>`:''}</div>`);
+  s.appendChild(hd);
+  const bar=hd.querySelector('.prog i');
+  HOOKS.push(t=>{bar.style.width=(clamp(t/TOTAL)*100)+'%'});
+  if(kick){const k=H(`<div class="kick a"><b></b>${kick}<b></b></div>`);s.appendChild(k);inUp(k,t0+.05,.7,20);}
+  // visibility
+  if(inMode==='fade'){A(s,[{opacity:0,transform:'scale(1.035)'},{opacity:1,transform:'scale(1)'}],t0-.25,.55,EO);}
+  else{A(s,[{opacity:0},{opacity:1}],t0,.01,'linear');}
+  A(s,[{opacity:1},{opacity:0}],t1+(outMode==='fade'?.3:0),.01,'linear');
+  return s;
+}
+/* headline with per-word reveal. *x* = blue accent, _x_ = orange accent, | = line break */
+function headline(s,text,tIn,tOut,{top=312,size=96}={}){
+  const h=H(`<div class="hl" style="top:${top}px;font-size:${size}px"></div>`);
+  const lines=text.split('|');let acc='';
+  lines.forEach((ln,li)=>{
+    ln.split(' ').forEach((w,wi,arr)=>{
+      if(w.startsWith('*'))acc='c-b'; else if(w.startsWith('_'))acc='c-o';
+      const cls=acc; if(/[*_][.,?!]?$/.test(w))acc='';
+      const clean=w.replace(/[*_]/g,'');
+      const sp=H(`<span class="w a ${cls}">${clean}</span>`);
+      h.appendChild(sp);
+      if(wi<arr.length-1)h.appendChild(document.createTextNode(' '));
+    });
+    if(li<lines.length-1)h.appendChild(document.createElement('br'));
+  });
+  s.appendChild(h);
+  A(h.querySelectorAll('.w'),[{opacity:0,transform:'translateY(46px) rotate(2deg)',filter:'blur(12px)'},{opacity:1,transform:'none',filter:'blur(0)'}],tIn,.75,EO,{stagger:.07});
+  if(tOut!=null)outUp(h,tOut,.4);
+  return h;
+}
+function counter(el,t0,t1,from,to,fmt){HOOKS.push(t=>{const p=easeOut(prog(t,t0,t1));el.textContent=fmt(from+(to-from)*p)})}
+const it=n=>n.toFixed(2).replace('.',',');
+
+/* =========================================================
+   SCENE 1 — 0.0 → 5.4  (dark) : troppe app
+   ========================================================= */
+{
+const s=scene('dark',0,5.4,{kick:'Il problema',outMode:'cut',inMode:'cut'});
+headline(s,'Per un solo viaggio',.15,1.95);
+headline(s,'apri _sei_ app diverse.',2.05,null);
+const apps=[['bus','Bus','g-blue',3],['train','Treno','g-orange',1],['bike','Bici','g-teal',2],['scooter','Sharing','g-yellow',5],['map','Mappe','g-green',1],['ticket','Biglietti','g-red',4]];
+apps.forEach((a,i)=>{
+  const col=i%3,row=Math.floor(i/3),x=165+col*270,y=640+row*320;
+  const el=H(`<div class="abs a" style="left:${x}px;top:${y}px;width:210px;text-align:center">
+    <div class="ico ${a[2]}" style="width:210px;height:210px;border-radius:56px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.3)">${ic(a[0],100,1.8)}</div>
+    <div style="margin-top:18px;font:600 30px Inter;opacity:.75">${a[1]}</div>
+    <div class="badge a" style="position:absolute;top:-16px;right:-16px;width:64px;height:64px;border-radius:50%;background:#FF3B3B;border:5px solid #0B1124;font:800 30px Inter;display:flex;align-items:center;justify-content:center">${a[3]}</div></div>`);
+  s.appendChild(el);
+  const t=i<4?.35+i*.28:2.3+(i-4)*.25;
+  pop(el,t,.7);
+  pop(el.querySelector('.badge'),t+.35,.5);
+  A(el.firstElementChild,[{transform:'rotate(0)'},{transform:`rotate(${i%2?-3:3}deg)`},{transform:'rotate(0)'}],t+.7,.5+(i%3)*.08,'ease-in-out',{o:{iterations:12,direction:'alternate'}});
+});
+const six=H(`<div class="abs a" style="left:0;right:0;top:1300px;text-align:center">
+  <div class="num" style="font-size:300px;line-height:1;background:linear-gradient(180deg,#FFB070,#FF6A00);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 20px 60px rgba(255,122,26,.45))">6</div>
+  <div style="margin-top:10px;font:500 32px Inter;opacity:.7">app aperte · 4 account · 3 metodi di pagamento</div></div>`);
+s.appendChild(six);
+pop(six,3.0,.8,0,.5);
+const n6=six.querySelector('.num');counter(n6,3.0,3.6,1,6,v=>Math.round(v));
+}
+
+/* =========================================================
+   SCENE 2 — 5.4 → 11.8 (light) : prezzi / ritardi / stazione
+   ========================================================= */
+{
+const s=scene('light',5.4,11.8,{kick:'Il problema',inMode:'cut'});
+headline(s,'Prezzi _confusi._',5.55,7.35);
+headline(s,'Ritardi che scopri|_tardi._',7.45,9.35);
+headline(s,'E in stazione ti _perdi._',9.45,null);
+const c1=H(`<div class="card a" style="left:100px;top:600px;width:880px;height:250px;padding:40px 48px">
+  <div class="lbl">Stessa tratta · tre app</div>
+  <div style="display:flex;gap:22px;margin-top:26px">
+   ${[['€ 2,20','App A','#0F1428','#F1ECE2'],['€ 3,90','App B','#E8620A','#FFF0E4'],['€ 6,10','App C','#E0283A','#FFE9EA']].map((p,i)=>`<div class="pr a" style="flex:1;padding:18px 22px;border-radius:26px;background:${p[3]}"><div style="font:600 21px Inter;opacity:.55">${p[1]}</div><div class="num" style="font-size:52px;color:${p[2]}">${p[0]}</div></div>`).join('')}
+  </div></div>`);
+s.appendChild(c1);
+inUp(c1,5.6,.8,80);
+pop(c1.querySelectorAll('.pr'),5.95,.6,.14,.7);
+const note=H(`<div class="abs a" style="left:150px;top:868px;font:500 24px Inter;opacity:.55">+ commissioni · + abbonamenti · + ricarica</div>`);
+s.appendChild(note);fadeIn(note,6.6);
+A(c1,[{opacity:1,filter:'saturate(1)'},{opacity:.55,filter:'saturate(.3)'}],7.5,.5);
+A(note,[{opacity:1},{opacity:0}],7.5,.3);
+
+const c2=H(`<div class="card a" style="left:100px;top:930px;width:880px;height:200px;padding:36px 44px;display:flex;align-items:center;gap:32px">
+  <div class="ico g-red" style="width:120px;height:120px;border-radius:34px;flex:none">${ic('alert',62,2)}</div>
+  <div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font:800 40px 'Inter Display'">Regionale 9:12</div><div style="font:600 22px Inter;opacity:.45">adesso</div></div>
+  <div style="font:700 32px Inter;color:#E0283A;margin-top:6px">Ritardo +25 min</div>
+  <div style="font:500 24px Inter;opacity:.5;margin-top:4px">Avviso ricevuto: dopo la partenza</div></div></div>`);
+s.appendChild(c2);
+A(c2,[{opacity:0,transform:'translateY(-60px) scale(.96)'},{opacity:1,transform:'none'}],7.6,.7,EB);
+A(c2,[{transform:'translateX(0)'},{transform:'translateX(-14px)'},{transform:'translateX(12px)'},{transform:'translateX(-8px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],8.35,.5,'linear');
+A(c2,[{opacity:1,filter:'saturate(1)'},{opacity:.55,filter:'saturate(.3)'}],9.5,.5);
+
+const c3=H(`<div class="card a" style="left:100px;top:1170px;width:880px;height:470px;padding:30px;overflow:hidden">
+ <svg viewBox="0 0 820 410" width="820" height="410">
+  <rect x="0" y="0" width="820" height="410" rx="26" fill="#F3EEE4"/>
+  ${[[30,30,200,110],[270,30,280,70],[590,30,200,150],[30,180,170,200],[240,140,300,110],[270,290,170,90],[480,290,310,90],[590,210,200,60]].map(b=>`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="18" fill="#fff" stroke="#E2DACB" stroke-width="3"/>`).join('')}
+  <path class="lost" d="M120 390 C120 300 220 280 240 270 S 400 280 440 270 S 560 180 560 120 S 420 110 380 160 S 300 250 250 210" fill="none" stroke="#FF7A1A" stroke-width="7" stroke-dasharray="4 18" stroke-linecap="round" pathLength="1000"/>
+ </svg>
+ <div class="q a" style="position:absolute;left:250px;top:200px;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:linear-gradient(145deg,#FF6B6B,#E0283A);color:#fff;font:900 50px 'Inter Display';display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px -8px rgba(224,40,58,.6);border:5px solid #fff">?</div>
+</div>`);
+s.appendChild(c3);
+inUp(c3,9.55,.8,80);
+const lost=c3.querySelector('.lost');
+lost.setAttribute('mask','url(#lostm2)');
+c3.querySelector('svg').insertAdjacentHTML('afterbegin',`<defs><mask id="lostm2" maskUnits="userSpaceOnUse" x="0" y="0" width="820" height="410"><path class="lm" d="M120 390 C120 300 220 280 240 270 S 400 280 440 270 S 560 180 560 120 S 420 110 380 160 S 300 250 250 210" fill="none" stroke="#fff" stroke-width="16" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask></defs>`);
+A(c3.querySelector('.lm'),[{strokeDashoffset:1},{strokeDashoffset:0}],9.9,1.4,EIO);
+const q=c3.querySelector('.q');
+pop(q,11.15,.5);
+A(q,[{transform:'translateY(0)'},{transform:'translateY(-14px)'}],11.65,.3,'ease-in-out',{o:{iterations:4,direction:'alternate'}});
+}
+
+/* =========================================================
+   SCENE 3 — 11.8 → 16.8 (dark) : E se bastasse una frase? / Ecco InMove
+   ========================================================= */
+{
+const s=scene('dark',11.8,16.8,{kick:'La soluzione',brand:false});
+headline(s,'E se bastasse|*una frase?*',11.95,14.2);
+headline(s,'Ecco *InMove.*',14.3,null);
+const rings=H(`<div class="abs" style="left:540px;top:900px">${[0,1,2].map(i=>`<div class="ring a" style="position:absolute;left:-200px;top:-200px;width:400px;height:400px;border-radius:50%;border:3px solid rgba(110,152,255,.7)"></div>`).join('')}</div>`);
+s.appendChild(rings);
+A(rings.querySelectorAll('.ring'),[{opacity:.9,transform:'scale(.4)'},{opacity:0,transform:'scale(1.9)'}],12.6,1.6,'cubic-bezier(.2,.6,.3,1)',{stagger:.5,o:{iterations:2}});
+const halo=H(`<div class="abs a" style="left:240px;top:600px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(47,107,255,.45),rgba(47,107,255,0) 65%)"></div>`);
+s.appendChild(halo);fadeIn(halo,12.6,1);
+const lg=H(`<div class="abs a" style="left:430px;top:766px;width:220px">${logo(220)}</div>`);
+s.appendChild(lg);
+A(lg,[{opacity:0,transform:'scale(.3) rotate(-20deg)'},{opacity:1,transform:'scale(1) rotate(0)'}],12.55,.9,EB);
+A(lg,[{transform:'scale(1)'},{transform:'translateY(-90px) scale(.9)'}],14.3,.8,EO);
+A(halo,[{transform:'none'},{transform:'translateY(-90px)'}],14.3,.8,EO);
+const wm=H(`<div class="abs" style="left:0;right:0;top:1110px;text-align:center">
+  <div class="wmw num a" style="font-size:190px;line-height:1;letter-spacing:-.05em">InMove</div>
+  <div class="tg a" style="font:600 44px Inter;color:var(--orange2);margin-top:18px">La mobilità che ti capisce.</div>
+  <div class="chips" style="display:flex;justify-content:center;gap:18px;margin-top:56px">
+   ${[['bus','Bus','g-blue'],['train','Treno','g-orange'],['bike','Bici','g-teal'],['scooter','Sharing','g-yellow']].map(c=>`<div class="pill a ${c[2]}" style="color:#fff;font-size:28px;padding:14px 26px">${ic(c[0],30,2.4)}${c[1]}</div>`).join('')}
+  </div></div>`);
+s.appendChild(wm);
+inUp(wm.querySelector('.wmw'),14.55,.9,60);
+inUp(wm.querySelector('.tg'),14.85,.8,30);
+pop(wm.querySelectorAll('.pill'),15.2,.6,.12,.5);
+}
+
+/* =========================================================
+   SCENE 4 — 16.8 → 23.8 (light) : chat AI
+   ========================================================= */
+{
+const s=scene('light',16.8,23.8,{kick:'01 · Chiedi'});
+headline(s,'*Chiedi,* come a una|persona.',16.95,20.2);
+headline(s,'Capisce _orario_ e|preferenze.',20.3,null);
+const c=H(`<div class="card a" style="left:100px;top:600px;width:880px;height:1040px;overflow:hidden">
+  <div style="display:flex;align-items:center;gap:22px;padding:34px 40px;border-bottom:2px solid #EFE9DD">
+    <div style="width:84px;height:84px;border-radius:26px;background:#EAF1FF;display:flex;align-items:center;justify-content:center">${logo(48)}</div>
+    <div style="flex:1"><div style="font:800 36px 'Inter Display'">InMove AI</div><div style="font:600 24px Inter;color:var(--green)">● online</div></div>
+    <div class="pill step">1 · Chiedi</div></div>
+  <div class="ub a" style="position:absolute;right:40px;top:190px;max-width:610px;padding:28px 34px;border-radius:40px 40px 10px 40px;background:linear-gradient(145deg,#4C82FF,#1F55E6);color:#fff;font:500 34px/1.35 Inter;box-shadow:0 20px 40px -18px rgba(47,107,255,.7)">Devo essere in Stazione Centrale alle 9. Il modo più veloce?</div>
+  <div class="dots a" style="position:absolute;left:40px;top:430px;padding:26px 30px;border-radius:40px 40px 40px 10px;background:#F2EDE3;display:flex;gap:12px">${[0,1,2].map(()=>'<i style="width:18px;height:18px;border-radius:50%;background:#9A9384;display:block"></i>').join('')}</div>
+  <div class="ab a" style="position:absolute;left:40px;top:430px;max-width:640px;padding:28px 34px;border-radius:40px 40px 40px 10px;background:#F2EDE3;font:500 34px/1.35 Inter">
+    <div style="display:flex;align-items:center;gap:10px;font:700 22px Inter;color:var(--blue);margin-bottom:10px">${ic('spark',26,2.2)} InMove AI</div>
+    Ci penso io. Arrivi alle <b>8:52</b>, con <b>8 minuti</b> di margine.</div>
+  <div class="chs" style="position:absolute;left:40px;top:720px;display:flex;gap:16px">
+    <div class="pill a" style="background:#FFF4D6;color:#7A5300;box-shadow:inset 0 0 0 2px #FFC23D">${ic('clock',28)}Arrivo 8:52</div>
+    <div class="pill a" style="background:#EAF1FF;color:#1F55E6;box-shadow:inset 0 0 0 2px #9DBBFF">${ic('zap',28)}Più veloce</div>
+    <div class="pill a" style="background:#E5F8F5;color:#0B7F74;box-shadow:inset 0 0 0 2px #7FE0D5">${ic('bike',28)}Bici ok</div>
+  </div>
+  <div style="position:absolute;left:40px;right:40px;bottom:36px;height:104px;border-radius:999px;background:#F6F2EA;box-shadow:inset 0 0 0 2px #E8E1D3;display:flex;align-items:center;padding:0 16px 0 40px">
+    <div style="flex:1;font:500 31px Inter;white-space:nowrap;overflow:hidden"><span class="ph" style="opacity:.4">Scrivi dove devi andare…</span><span class="tx"></span><span class="caret" style="display:inline-block;width:3px;height:36px;background:var(--blue);vertical-align:-6px;margin-left:2px;opacity:0"></span></div>
+    <div class="snd" style="width:78px;height:78px;border-radius:50%;background:linear-gradient(145deg,#4C82FF,#1F55E6);color:#fff;display:flex;align-items:center;justify-content:center">${ic('send',36,2.4)}</div>
+  </div></div>`);
+s.appendChild(c);
+inUp(c,16.95,.9,90);
+const full='Devo essere in Stazione Centrale alle 9…';
+const tx=c.querySelector('.tx'),ph=c.querySelector('.ph'),caret=c.querySelector('.caret');
+HOOKS.push(t=>{
+  const p=prog(t,17.5,19.1);
+  const typing=t>=17.4&&t<19.35;
+  ph.style.display=(t<17.5||t>=19.35)?'inline':'none';
+  tx.textContent=typing?full.slice(Math.max(0,full.length-30)*0, Math.round(p*full.length)).slice(-30):'';
+  caret.style.opacity=typing?(Math.floor(t*3)%2?1:.2):0;
+});
+A(c.querySelector('.snd'),[{transform:'scale(1)'},{transform:'scale(.82)'},{transform:'scale(1)'}],19.15,.3,'ease-in-out');
+A(c.querySelector('.ub'),[{opacity:0,transform:'translateY(120px) scale(.9)',transformOrigin:'100% 100%'},{opacity:1,transform:'none',transformOrigin:'100% 100%'}],19.3,.6,EB);
+const dots=c.querySelector('.dots');
+pop(dots,19.75,.4);
+A(dots.querySelectorAll('i'),[{transform:'translateY(0)',opacity:.5},{transform:'translateY(-10px)',opacity:1}],19.8,.25,'ease-in-out',{stagger:.1,o:{iterations:4,direction:'alternate'}});
+fadeOut(dots,20.5,.15);
+A(c.querySelector('.ab'),[{opacity:0,transform:'translateY(30px) scale(.94)',transformOrigin:'0 100%'},{opacity:1,transform:'none',transformOrigin:'0 100%'}],20.55,.6,EB);
+pop(c.querySelectorAll('.chs .pill'),21.4,.55,.18,.5);
+}
+
+/* =========================================================
+   SCENE 5 — 23.8 → 30.8 (dark) : percorso combinato
+   ========================================================= */
+{
+const s=scene('dark',23.8,30.8,{kick:'02 · Pianifica'});
+headline(s,'Poi _combina_ bus,|treno e bici',23.95,26.6);
+headline(s,'in un *solo* percorso.',26.7,null);
+const legs=[['bus','Bus 14','3 fermate','8:12','8:24','g-blue','#4C82FF'],['train','Treno R','Binario 2','8:27','8:41','g-orange','#FF8A30'],['bike','Bike sharing','1,8 km','8:43','8:52','g-teal','#22C3B4']];
+const c=H(`<div class="card a" style="left:100px;top:610px;width:880px;height:1010px;padding:46px 48px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+   <div><div class="lbl" style="opacity:.55">Percorso consigliato</div><div style="font:800 52px 'Inter Display';margin-top:10px;letter-spacing:-.02em">Casa <span style="opacity:.5">→</span> Centrale</div></div>
+   <div class="pill step">2 · Pianifica</div></div>
+  ${legs.map((l,i)=>`<div class="leg a" style="position:absolute;left:48px;right:48px;top:${230+i*190}px;display:flex;align-items:center;gap:30px">
+     <div class="ico ${l[5]}" style="width:116px;height:116px;border-radius:34px;flex:none;box-shadow:0 18px 36px -14px ${l[6]}">${ic(l[0],58,2)}</div>
+     <div style="flex:1"><div style="font:700 42px Inter">${l[1]}</div><div style="font:500 28px Inter;opacity:.5;margin-top:4px">${l[2]}</div></div>
+     <div style="text-align:right"><div style="font:800 40px Inter">${l[3]}</div><div style="font:500 26px Inter;opacity:.45">${l[4]}</div></div></div>`).join('')}
+  ${[0,1].map(i=>`<div class="seg" style="position:absolute;left:${48+56}px;top:${230+116+i*190+8}px;width:6px;height:58px;border-radius:3px;background:${legs[i][6]};transform-origin:top;transform:scaleY(0)"></div>`).join('')}
+  <div style="position:absolute;left:48px;right:48px;bottom:46px;display:flex;gap:18px">
+   ${[['clock','40 min','#9DBBFF'],['card','€ 4,80','#FFC23D'],['leaf','−1,2 kg CO₂','#3ED68E']].map(x=>`<div class="sm a" style="flex:1;height:110px;border-radius:30px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;gap:14px;font:700 32px Inter"><span style="color:${x[2]};display:flex">${ic(x[0],36,2.2)}</span>${x[1]}</div>`).join('')}
+  </div>
+  <div class="shine" style="position:absolute;inset:0;border-radius:44px;overflow:hidden;pointer-events:none"><div style="position:absolute;top:-20%;bottom:-20%;width:180px;left:-300px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent);transform:skewX(-18deg)"></div></div>
+</div>`);
+s.appendChild(c);
+inUp(c,23.95,.9,90);
+c.querySelectorAll('.leg').forEach((l,i)=>{A(l,[{opacity:0,transform:'translateX(-60px)'},{opacity:1,transform:'none'}],24.45+i*.7,.7,EO)});
+c.querySelectorAll('.seg').forEach((l,i)=>{A(l,[{transform:'scaleY(0)'},{transform:'scaleY(1)'}],24.85+i*.7,.4,EO)});
+pop(c.querySelectorAll('.sm'),27.0,.6,.14,.6);
+A(c.querySelector('.shine div'),[{transform:'translateX(0) skewX(-18deg)'},{transform:'translateX(1500px) skewX(-18deg)'}],27.6,1.1,EIO);
+}
+
+/* =========================================================
+   SCENE 6 — 30.8 → 36.6 (light) : pagamento + wallet
+   ========================================================= */
+{
+const s=scene('light',30.8,36.6,{kick:'03 · Paga'});
+headline(s,'Un *solo* pagamento.',30.95,33.2);
+headline(s,'Tutti i biglietti nel|_wallet._',33.3,null);
+const rows=[['bus','Bus 14','€ 1,50','g-blue'],['train','Treno R','€ 2,40','g-orange'],['bike','Bike sharing','€ 0,90','g-teal']];
+const c=H(`<div class="card a" style="left:100px;top:600px;width:880px;height:700px;padding:44px 48px">
+  <div style="display:flex;justify-content:space-between;align-items:center"><div class="lbl">Riepilogo</div><div class="pill step">3 · Prenota</div></div>
+  ${rows.map((r,i)=>`<div class="rw a" style="display:flex;align-items:center;gap:22px;margin-top:${i?22:34}px"><div class="ico ${r[3]}" style="width:66px;height:66px;border-radius:20px">${ic(r[0],34,2.2)}</div><div style="flex:1;font:600 34px Inter">${r[1]}</div><div style="font:700 34px Inter">${r[2]}</div></div>`).join('')}
+  <div style="height:2px;background:repeating-linear-gradient(90deg,#E2DACB 0 14px,transparent 14px 26px);margin:34px 0 26px"></div>
+  <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font:800 44px 'Inter Display'">Totale</div><div class="tot num" style="font-size:64px">€ 4,80</div></div>
+</div>`);
+s.appendChild(c);
+inUp(c,30.95,.9,90);
+inUp(c.querySelectorAll('.rw'),31.3,.6,30,.15);
+counter(c.querySelector('.tot'),31.3,32.1,0,4.8,v=>'€ '+it(v));
+const btn=H(`<div class="btn a" style="left:148px;top:1170px;width:784px;height:116px;background:linear-gradient(145deg,#4C82FF,#1F55E6);box-shadow:0 24px 44px -18px rgba(47,107,255,.8)"><span class="b1">Paga con un tocco</span></div>`);
+const btn2=H(`<div class="btn a" style="left:148px;top:1170px;width:784px;height:116px;background:linear-gradient(145deg,#3ED68E,#139E5E);box-shadow:0 24px 44px -18px rgba(31,191,117,.8)">${ic('check',44,3)}Pagato</div>`);
+s.append(btn,btn2);
+pop(btn,31.7,.6,0,.8);
+const tap=H(`<div class="abs a" style="left:540px;top:1228px;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 4px rgba(255,255,255,.8)"></div>`);
+s.appendChild(tap);
+A(tap,[{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'scale(.7)',offset:.3},{opacity:0,transform:'scale(1.8)'}],32.2,.6,EO);
+A(btn,[{transform:'scale(1)'},{transform:'scale(.95)'},{transform:'scale(1)'}],32.2,.3,'ease-in-out');
+A(btn2,[{opacity:0,transform:'scale(.95)'},{opacity:1,transform:'scale(1)'}],32.45,.4,EB);
+// wallet
+const w=H(`<div class="card a" style="left:240px;top:1420px;width:600px;height:240px;background:linear-gradient(160deg,#1B2440,#0B1124)!important;color:#fff;box-shadow:0 40px 70px -30px rgba(15,20,40,.7)!important;padding:0">
+  <div style="position:absolute;left:0;right:0;top:0;height:70px;border-radius:44px 44px 0 0;background:linear-gradient(90deg,rgba(47,107,255,.25),rgba(255,122,26,.25))"></div>
+</div>`);
+s.appendChild(w);
+inUp(w,31.9,.8,60);
+const tks=[['bus','Bus 14','#2F6BFF'],['train','Treno R','#F2640A'],['bike','Bici','#0B9488']];
+tks.forEach((k,i)=>{
+  const tk=H(`<div class="abs a" style="left:300px;top:${700+i*88}px;width:480px;height:92px;border-radius:22px;background:${k[2]};color:#fff;display:flex;align-items:center;gap:16px;padding:0 28px;font:700 30px Inter;box-shadow:0 18px 30px -12px rgba(0,0,0,.5)">${ic(k[0],34,2.2)}${k[1]}<span style="margin-left:auto;opacity:.7;font-size:22px">QR</span></div>`);
+  s.appendChild(tk);
+  const ty=1420+20+i*22-(700+i*88), t=33.7+i*.32;
+  A(tk,[{opacity:0,transform:'translateY(0) scale(.9) rotate(0)'},{opacity:1,transform:`translateY(${ty*.35}px) scale(1.04) rotate(${(i-1)*-4}deg)`,offset:.35},{opacity:1,transform:`translateY(${ty}px) scale(1) rotate(${(i-1)*2}deg)`}],t,.9,EIO);
+});
+// wallet front cover over tickets
+const wf=H(`<div class="abs a" style="left:240px;top:1500px;width:600px;height:160px;border-radius:0 0 44px 44px;background:linear-gradient(160deg,#18203A,#0B1124);"></div>`);
+s.appendChild(wf);fadeIn(wf,32.0,.6);
+const wl=H(`<div class="abs a" style="left:280px;top:1580px;display:flex;align-items:center;gap:14px;font:700 32px Inter;color:#fff">${ic('wallet',38,2.2)}Wallet InMove</div>`);
+s.appendChild(wl);fadeIn(wl,32.0,.6);
+const ok=H(`<div class="abs a" style="left:738px;top:1566px;width:76px;height:76px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;border:5px solid #0B1124;color:#fff">${ic('check',38,3.4)}</div>`);
+s.appendChild(ok);pop(ok,35.3,.6,0,.2);
+}
+
+/* =========================================================
+   SCENE 7 — 36.6 → 43.4 (dark) : avvisi + ricalcolo
+   ========================================================= */
+{
+const s=scene('dark',36.6,43.4,{kick:'04 · Viaggia',outMode:'cut'});
+headline(s,'In viaggio ti _avvisa._',36.75,39.5);
+headline(s,'e ricalcola il percorso|*da solo.*',39.6,null);
+const R1='M140 860 V560 H340 V360 H540 V160 H740', R2='M140 860 V760 H740 V160';
+const c=H(`<div class="card a" style="left:100px;top:600px;width:880px;height:1040px;overflow:hidden;padding:0">
+ <svg viewBox="0 0 880 1040" width="880" height="1040">
+  <defs><radialGradient id="mg" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#16203D"/><stop offset="1" stop-color="#0D1428"/></radialGradient></defs>
+  <rect width="880" height="1040" fill="url(#mg)"/>
+  <g transform="translate(0,90)">
+  ${[0,1,2,3,4].map(r=>[0,1,2,3,4].map(cc=>`<rect x="${cc*200-40}" y="${r*200-40}" width="150" height="150" rx="22" fill="#141D36"/>`).join('')).join('')}
+  ${[160,360,560,760].map(y=>`<line x1="0" x2="880" y1="${y}" y2="${y}" stroke="#1E2949" stroke-width="44"/>`).join('')}
+  ${[140,340,540,740].map(x=>`<line y1="-100" y2="1000" x1="${x}" x2="${x}" stroke="#1E2949" stroke-width="44"/>`).join('')}
+  <path class="r1" d="${R1}" fill="none" stroke="#FF8A30" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+  <path class="r1x" d="${R1}" fill="none" stroke="#FF4D4F" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 26" opacity="0"/>
+  <path class="r2g" d="${R2}" fill="none" stroke="#2F6BFF" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" opacity=".25" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="filter:blur(10px)"/>
+  <path class="r2" d="${R2}" fill="none" stroke="#5B8CFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+  <g transform="translate(740 160)"><circle r="40" fill="rgba(255,194,61,.2)"/><circle r="24" fill="#FFC23D" stroke="#0D1428" stroke-width="6"/></g>
+  <g class="warn" transform="translate(340 460)" opacity="0"><circle class="wr" r="50" fill="none" stroke="#FF4D4F" stroke-width="4"/><circle r="40" fill="#FF4D4F" stroke="#fff" stroke-width="6"/><path d="M0 -16 V4 M0 15 v.5" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
+  <g class="me"><circle r="34" fill="rgba(91,140,255,.25)"/><circle r="20" fill="#fff"/><circle r="13" fill="#2F6BFF"/></g>
+  </g>
+ </svg>
+ <div class="n1 a" style="position:absolute;left:30px;right:30px;top:30px;height:150px;border-radius:34px;background:#fff;color:var(--ink);display:flex;align-items:center;gap:24px;padding:0 30px;box-shadow:0 30px 50px -20px rgba(0,0,0,.7)">
+   <div class="ico g-orange" style="width:90px;height:90px;border-radius:26px;flex:none">${ic('alert',46,2.2)}</div>
+   <div><div style="font:800 34px 'Inter Display'">Sciopero linea 14</div><div style="font:500 26px Inter;opacity:.55;margin-top:4px">I bus delle 8:12 non passano</div></div><div style="margin-left:auto;font:600 22px Inter;opacity:.4;align-self:flex-start;margin-top:34px">ora</div></div>
+ <div class="n2 a" style="position:absolute;left:30px;right:30px;top:30px;height:150px;border-radius:34px;background:#fff;color:var(--ink);display:flex;align-items:center;gap:24px;padding:0 30px;box-shadow:0 30px 50px -20px rgba(0,0,0,.7)">
+   <div class="ico g-blue" style="width:90px;height:90px;border-radius:26px;flex:none">${ic('nav',44,2.2)}</div>
+   <div><div style="font:800 34px 'Inter Display'">Nuovo percorso pronto</div><div style="font:500 26px Inter;opacity:.55;margin-top:4px">Bici fino alla stazione · +3 min</div></div><div style="margin-left:auto;font:600 22px Inter;opacity:.4;align-self:flex-start;margin-top:34px">ora</div></div>
+ <div class="pill step" style="position:absolute;right:30px;bottom:30px">4 · Viaggia</div>
+</div>`);
+s.appendChild(c);
+inUp(c,36.75,.9,90);
+const q=x=>c.querySelector(x);
+A(q('.r1'),[{strokeDashoffset:1},{strokeDashoffset:0}],37.0,1.1,EIO);
+A(q('.n1'),[{opacity:0,transform:'translateY(-200px)'},{opacity:1,transform:'none'}],37.9,.7,EB);
+A(q('.r1'),[{opacity:1},{opacity:0}],38.25,.4);
+A(q('.r1x'),[{opacity:0},{opacity:1}],38.25,.4);
+A(q('.warn'),[{opacity:0,transform:'translate(340px,460px) scale(.2)'},{opacity:1,transform:'translate(340px,460px) scale(1)'}],38.3,.6,EB);
+A(q('.wr'),[{transform:'scale(1)',opacity:1},{transform:'scale(2.2)',opacity:0}],38.7,1,'ease-out',{o:{iterations:4}});
+A(q('.n1'),[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-200px)'}],39.55,.4,'cubic-bezier(.55,0,1,.45)');
+A(q('.n2'),[{opacity:0,transform:'translateY(-200px)'},{opacity:1,transform:'none'}],39.85,.7,EB);
+A(q('.r1x'),[{opacity:1},{opacity:.25}],40.0,.5);
+A(q('.warn'),[{opacity:1},{opacity:.35}],40.0,.5);
+A(q('.r2'),[{strokeDashoffset:1},{strokeDashoffset:0}],40.1,1.2,EIO);
+A(q('.r2g'),[{strokeDashoffset:1},{strokeDashoffset:0}],40.1,1.2,EIO);
+const me=q('.me'),r2=q('.r2');
+HOOKS.push(t=>{const L=r2.getTotalLength();const p=easeIO(prog(t,41.4,43.3))*.45;const pt=r2.getPointAtLength(p*L);me.setAttribute('transform',`translate(${pt.x} ${pt.y})`)});
+}
+
+/* =========================================================
+   SCENE 8 — 43.4 → 49.3 (light) : dentro la stazione
+   ========================================================= */
+function indoorMap(prefix,labels,rooms){
+  return `<svg viewBox="0 0 880 1000" width="880" height="1000">
+   <rect width="880" height="1000" rx="44" fill="#F3EDE2"/>
+   ${labels.map((l,i)=>`<g class="${prefix}p${i}"><rect x="${54+i*112}" y="60" width="84" height="300" rx="20" fill="#fff" stroke="#DCD2C0" stroke-width="3"/><circle cx="${96+i*112}" cy="318" r="24" fill="#F3EDE2"/><text x="${96+i*112}" y="327" text-anchor="middle" font-family="Inter" font-weight="800" font-size="${l.length>1?20:24}" fill="#0F1428">${l}</text></g>`).join('')}
+   ${rooms.map(r=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="26" fill="#fff" stroke="#DCD2C0" stroke-width="3"/><text x="${r[0]+r[2]/2}" y="${r[1]+r[3]-26}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="24" fill="#0F1428" opacity=".6">${r[4]}</text>`).join('')}
+  </svg>`;
+}
+{
+const s=scene('light',43.4,49.3,{kick:'05 · Stazione',inMode:'cut'});
+headline(s,'Ti guida anche _dentro_|la stazione.',43.55,46.5);
+headline(s,'e ti mostra cosa c’è|*lungo* la strada.',46.6,null);
+const P='M440 900 V430 H768 V350';
+const c=H(`<div class="card a" style="left:100px;top:610px;width:880px;height:1000px;overflow:hidden;padding:0;background:#F3EDE2!important">
+  ${indoorMap('st',['1','2','3','4','5','6','7'],[[54,500,330,190,'Biglietteria'],[496,500,330,190,'Sala attesa'],[54,760,250,160,'Ingresso'],[576,760,250,160,'Bar']])}
+  <svg viewBox="0 0 880 1000" width="880" height="1000" style="position:absolute;left:0;top:0">
+   <defs><mask id="stm" maskUnits="userSpaceOnUse" x="0" y="0" width="880" height="1000"><path class="pm" d="${P}" fill="none" stroke="#fff" stroke-width="30" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask></defs>
+   <rect class="hl7" x="726" y="60" width="84" height="300" rx="20" fill="rgba(47,107,255,.12)" stroke="#2F6BFF" stroke-width="5" opacity="0"/>
+   <path class="pth" d="${P}" fill="none" stroke="#2F6BFF" stroke-width="12" stroke-linecap="round" stroke-dasharray=".1 24" mask="url(#stm)"/>
+   <g class="me" transform="translate(440 900)"><circle class="acc" r="40" fill="rgba(47,107,255,.2)"/><circle r="20" fill="#fff"/><circle r="13" fill="#2F6BFF"/></g>
+  </svg>
+  ${[['news','Edicola','g-yellow',300,560],['coffee','Caffè','g-orange',520,800],['pill','Farmacia','g-green',600,430]].map((p,i)=>`<div class="poi a" style="position:absolute;left:${p[3]}px;top:${p[4]}px;transform-origin:0 50%;display:flex;align-items:center;gap:10px;padding:8px 20px 8px 8px;border-radius:999px;background:#fff;box-shadow:0 14px 30px -12px rgba(15,20,40,.4);font:700 24px Inter"><div class="ico ${p[2]}" style="width:56px;height:56px;border-radius:50%">${ic(p[0],30,2.2)}</div>${p[1]}</div>`).join('')}
+  <div class="pill" style="position:absolute;left:30px;bottom:30px;background:#fff;color:var(--blue);box-shadow:0 10px 24px -10px rgba(15,20,40,.35);font-size:28px;padding:14px 26px">${ic('walk',30,2.4)}Binario 7 · <span class="eta">2 min</span></div>
+</div>`);
+s.appendChild(c);
+inUp(c,43.55,.9,90);
+A(c.querySelector('.pm'),[{strokeDashoffset:1},{strokeDashoffset:0}],43.95,1.4,EIO);
+A(c.querySelector('.hl7'),[{opacity:0},{opacity:1}],45.2,.5);
+A(c.querySelector('.acc'),[{transform:'scale(.8)',opacity:1},{transform:'scale(1.6)',opacity:0}],44,1.2,'ease-out',{o:{iterations:5}});
+const me=c.querySelector('.me'),pth=c.querySelector('.pth');
+HOOKS.push(t=>{const L=pth.getTotalLength();const p=easeIO(prog(t,45.5,49.3))*.6;const pt=pth.getPointAtLength(p*L);me.setAttribute('transform',`translate(${pt.x} ${pt.y})`)});
+pop(c.querySelectorAll('.poi'),46.9,.6,.3,.3);
+}
+
+/* =========================================================
+   SCENE 9 — 49.3 → 55.6 (dark) : carta d'imbarco
+   ========================================================= */
+{
+const s=scene('dark',49.3,55.6,{kick:'06 · Vola'});
+headline(s,'E prenoti anche|_il volo._',49.45,null);
+const r=rnd(42);let bars='';let x=0;while(x<720){const w=[3,3,5,7,3,9][Math.floor(r()*6)];bars+=`<rect x="${x}" y="0" width="${w}" height="120" fill="#0F1428"/>`;x+=w+[4,6,3,8][Math.floor(r()*4)];}
+const c=H(`<div class="card white a" style="left:100px;top:600px;width:880px;height:860px;padding:44px 48px">
+  <div style="display:flex;align-items:center;gap:22px">
+    <div class="ico g-blue" style="width:92px;height:92px;border-radius:26px">${ic('plane',50,2)}</div>
+    <div style="flex:1"><div style="font:800 38px 'Inter Display'">Carta d’imbarco</div><div style="font:500 24px Inter;opacity:.5;margin-top:2px">Volo FR 1234 · Treviso → Roma</div></div>
+    <div style="position:relative;width:200px;height:50px"><div class="pill step st1" style="position:absolute;right:0">3 · Prenota</div><div class="pill st2 a" style="position:absolute;right:0;background:#DDF6EA;color:#0D7A47">${ic('check',24,3)}Prenotato</div></div>
+  </div>
+  <div style="height:2px;background:#EEE8DC;margin:34px 0"></div>
+  <div style="display:flex;align-items:flex-start;justify-content:space-between">
+    <div><div class="num" style="font-size:96px;line-height:1">TSF</div><div style="font:500 26px Inter;opacity:.5;margin-top:6px">Treviso</div></div>
+    <svg width="320" height="80" viewBox="0 0 320 80" style="margin-top:14px"><path class="fl" d="M10 40 Q160 -10 300 40" fill="none" stroke="#9DBBFF" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/><g class="pl" style="color:#2F6BFF">${'<g transform="translate(-20 -20) scale(1.7)">'+'<path d="'+''+'"/></g>'}</g></svg>
+    <div style="text-align:right"><div class="num" style="font-size:96px;line-height:1">FCO</div><div style="font:500 26px Inter;opacity:.5;margin-top:6px">Roma Fiumicino</div></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;margin-top:40px">
+    ${[['Data','12 dic'],['Partenza','14:35'],['Gate','B3'],['Posto','12A']].map(d=>`<div><div class="lbl" style="font-size:19px">${d[0]}</div><div style="font:800 40px Inter;margin-top:6px">${d[1]}</div></div>`).join('')}
+  </div>
+  <div style="position:relative;margin:40px -48px 0;height:2px;background:repeating-linear-gradient(90deg,#CFC7B7 0 14px,transparent 14px 26px)">
+    <i style="position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;background:#0A1022"></i><i style="position:absolute;right:-26px;top:-26px;width:52px;height:52px;border-radius:50%;background:#0A1022"></i></div>
+  <svg width="784" height="120" viewBox="0 0 784 120" style="margin-top:36px"><g transform="translate(32 0)">${bars}</g></svg>
+  <div style="text-align:center;font:600 20px 'JetBrains Mono';letter-spacing:.3em;opacity:.5;margin-top:6px">7241 9003 · TSF-FCO</div>
+</div>`);
+s.appendChild(c);
+// plane icon placed on arc via hook
+const pl=c.querySelector('.pl');pl.innerHTML=`<g class="plg"><g transform="translate(-24 -24) scale(2)" style="fill:none;stroke:#2F6BFF;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><g transform="rotate(45 12 12)">${IC.plane}</g></g></g>`;
+const fl=c.querySelector('.fl'),plg=c.querySelector('.plg');
+HOOKS.push(t=>{const L=fl.getTotalLength();const p=.08+easeIO(prog(t,50.2,51.8))*.84;const a=fl.getPointAtLength(p*L),b=fl.getPointAtLength(Math.min(L,p*L+1));const ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;plg.setAttribute('transform',`translate(${a.x} ${a.y}) rotate(${ang})`)});
+A(c,[{opacity:0,transform:'translateY(120px) rotateX(18deg) scale(.95)'},{opacity:1,transform:'none'}],49.55,1.0,EO);
+const btn=H(`<div class="btn a" style="left:148px;top:1500px;width:784px;height:116px;background:linear-gradient(145deg,#4C82FF,#1F55E6);box-shadow:0 24px 44px -18px rgba(47,107,255,.8)">Paga con un tocco · € 39,00</div>`);
+const btn2=H(`<div class="btn a" style="left:148px;top:1500px;width:784px;height:116px;background:linear-gradient(145deg,#3ED68E,#139E5E);box-shadow:0 24px 44px -18px rgba(31,191,117,.8)">${ic('check',44,3)}Biglietto nel wallet</div>`);
+s.append(btn,btn2);
+pop(btn,50.4,.6,0,.8);
+const tap=H(`<div class="abs a" style="left:540px;top:1558px;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 0 0 4px rgba(255,255,255,.8)"></div>`);
+s.appendChild(tap);
+A(tap,[{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'scale(.7)',offset:.3},{opacity:0,transform:'scale(1.8)'}],52.2,.6,EO);
+A(btn,[{transform:'scale(1)'},{transform:'scale(.95)'},{transform:'scale(1)'}],52.2,.3,'ease-in-out');
+A(btn2,[{opacity:0,transform:'scale(.95)'},{opacity:1,transform:'scale(1)'}],52.45,.4,EB);
+fadeOut(c.querySelector('.st1'),52.45,.2);
+pop(c.querySelector('.st2'),52.5,.5,0,.6);
+const w=H(`<div class="abs a" style="left:240px;top:1660px;width:600px;height:110px;border-radius:30px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12);display:flex;align-items:center;gap:18px;padding:0 30px;font:700 30px Inter">
+  <div class="ico g-yellow" style="width:60px;height:60px;border-radius:18px">${ic('plane',32,2.2)}</div>Wallet InMove<span style="margin-left:auto;font:600 24px Inter;opacity:.5">TSF → FCO</span></div>`);
+s.appendChild(w);
+inUp(w,52.9,.7,40);
+}
+
+/* =========================================================
+   SCENE 10 — 55.6 → 61.8 (light) : aeroporto, al metro
+   ========================================================= */
+{
+const s=scene('light',55.6,61.8,{kick:'07 · Aeroporto'});
+headline(s,'E dentro l’aeroporto|ti *localizza* al metro.',55.75,null);
+const P='M440 900 V430 H656 V350';
+const c=H(`<div class="card a" style="left:100px;top:610px;width:880px;height:1000px;overflow:hidden;padding:0;background:#F3EDE2!important">
+  ${indoorMap('ap',['B1','B2','B3','B4','B5','B6','B7'],[[54,500,330,190,'Check-in'],[496,500,330,190,'Controlli sicurezza']])}
+  <svg viewBox="0 0 880 1000" width="880" height="1000" style="position:absolute;left:0;top:0">
+   <defs><mask id="apm" maskUnits="userSpaceOnUse" x="0" y="0" width="880" height="1000"><path class="pm" d="${P}" fill="none" stroke="#fff" stroke-width="30" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask></defs>
+   <rect class="hl6" x="614" y="60" width="84" height="300" rx="20" fill="rgba(47,107,255,.14)" stroke="#2F6BFF" stroke-width="5" opacity="0"/>
+   <path class="pth" d="${P}" fill="none" stroke="#2F6BFF" stroke-width="12" stroke-linecap="round" stroke-dasharray=".1 24" mask="url(#apm)"/>
+   <g class="me" transform="translate(440 900)"><circle class="acc" r="44" fill="rgba(47,107,255,.2)"/><circle r="22" fill="#fff"/><circle r="14" fill="#2F6BFF"/></g>
+  </svg>
+  ${[['bag','Duty free','g-orange',150,760],['coffee','Caffè','g-orange',600,760]].map(p=>`<div class="poi a" style="position:absolute;left:${p[3]}px;top:${p[4]}px;display:flex;align-items:center;gap:10px;padding:8px 20px 8px 8px;border-radius:999px;background:#fff;box-shadow:0 14px 30px -12px rgba(15,20,40,.4);font:700 24px Inter"><div class="ico ${p[2]}" style="width:56px;height:56px;border-radius:50%">${ic(p[0],30,2.2)}</div>${p[1]}</div>`).join('')}
+  <div class="here a" style="position:absolute;left:478px;top:860px;padding:10px 20px;border-radius:999px;background:#0F1428;color:#fff;font:700 24px Inter">Sei qui · ±2 m</div>
+  <div class="pa pill" style="position:absolute;left:30px;top:410px;background:#fff;color:var(--blue);box-shadow:0 10px 24px -10px rgba(15,20,40,.35);font-size:28px;padding:14px 26px">${ic('walk',30,2.4)}Gate B6 · 6 min</div>
+  <div class="pb pill a" style="position:absolute;left:30px;top:410px;background:var(--green);color:#fff;box-shadow:0 10px 24px -10px rgba(31,191,117,.7);font-size:28px;padding:14px 26px">${ic('check',30,3)}Arrivato al gate B6</div>
+</div>`);
+s.appendChild(c);
+inUp(c,55.75,.9,90);
+pop(c.querySelectorAll('.poi'),56.4,.5,.15,.4);
+pop(c.querySelector('.here'),56.3,.5,0,.5);
+A(c.querySelector('.acc'),[{transform:'scale(.8)',opacity:1},{transform:'scale(1.7)',opacity:0}],56.2,1.1,'ease-out',{o:{iterations:5}});
+fadeOut(c.querySelector('.here'),57.7,.3);
+A(c.querySelector('.pm'),[{strokeDashoffset:1},{strokeDashoffset:0}],56.7,1.1,EIO);
+A(c.querySelector('.hl6'),[{opacity:0},{opacity:1}],57.6,.5);
+const me=c.querySelector('.me'),pth=c.querySelector('.pth');
+HOOKS.push(t=>{const L=pth.getTotalLength();const p=easeIO(prog(t,57.8,60.3));const pt=pth.getPointAtLength(p*L);me.setAttribute('transform',`translate(${pt.x} ${pt.y})`)});
+fadeOut(c.querySelector('.pa'),60.4,.2);
+pop(c.querySelector('.pb'),60.45,.6,0,.6);
+A(c.querySelector('.hl6'),[{fill:'rgba(47,107,255,.14)',stroke:'#2F6BFF'},{fill:'rgba(31,191,117,.18)',stroke:'#1FBF75'}],60.45,.4);
+}
+
+/* =========================================================
+   SCENE 11 — 61.8 → 66.35 (dark) : CO2
+   ========================================================= */
+{
+const s=scene('dark',61.8,66.35,{kick:'08 · Impatto',outMode:'cut'});
+headline(s,'E ti dice quanta *CO₂*|risparmi.',61.95,null);
+const big=H(`<div class="abs a" style="left:0;right:0;top:640px;text-align:center">
+  <div class="num cnt" style="font-size:290px;line-height:1;background:linear-gradient(180deg,#6BF0AE,#16A866);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 20px 70px rgba(31,191,117,.4))">−1,2</div>
+  <div style="font:600 36px Inter;opacity:.7;margin-top:14px">kg di CO₂ in meno, a ogni tragitto</div></div>`);
+s.appendChild(big);
+inUp(big,62.2,.8,40);
+counter(big.querySelector('.cnt'),62.2,63.3,0,1.2,v=>'−'+v.toFixed(1).replace('.',','));
+const bars=H(`<div class="card a" style="left:100px;top:1150px;width:880px;height:440px;padding:50px 52px">
+  <div style="display:flex;align-items:center;gap:16px;font:700 32px Inter"><span style="color:#FF6B6B;display:flex">${ic('car',40,2.2)}</span>In auto<span style="margin-left:auto" class="v1">2,1 kg</span></div>
+  <div style="height:36px;border-radius:18px;background:rgba(255,255,255,.08);margin-top:20px;overflow:hidden"><div class="b1" style="height:100%;width:100%;border-radius:18px;background:linear-gradient(90deg,#E0283A,#FF6B6B);transform-origin:left;transform:scaleX(0)"></div></div>
+  <div style="display:flex;align-items:center;gap:16px;font:700 32px Inter;margin-top:56px"><span style="color:#3ED68E;display:flex">${ic('leaf',40,2.2)}</span>Con InMove<span style="margin-left:auto" class="v2">0,9 kg</span></div>
+  <div style="height:36px;border-radius:18px;background:rgba(255,255,255,.08);margin-top:20px;overflow:hidden"><div class="b2" style="height:100%;width:43%;border-radius:18px;background:linear-gradient(90deg,#139E5E,#3ED68E);transform-origin:left;transform:scaleX(0)"></div></div>
+</div>`);
+s.appendChild(bars);
+inUp(bars,62.6,.8,60);
+A(bars.querySelector('.b1'),[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],63.0,1.0,EO);
+A(bars.querySelector('.b2'),[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],63.3,1.0,EO);
+}
+
+/* =========================================================
+   SCENE 12 — 66.35 → 71.8 (light) : finale
+   ========================================================= */
+{
+const s=scene('light',66.35,TOTAL+1,{brand:false,inMode:'cut'});
+const halo=H(`<div class="abs a" style="left:240px;top:290px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(47,107,255,.22),rgba(47,107,255,0) 65%)"></div>`);
+s.appendChild(halo);fadeIn(halo,66.5,1);
+const lg=H(`<div class="abs a" style="left:440px;top:400px;width:200px">${logo(200)}</div>`);
+s.appendChild(lg);
+A(lg,[{opacity:0,transform:'scale(.3) rotate(-15deg)'},{opacity:1,transform:'scale(1) rotate(0)'}],66.5,.9,EB);
+A(lg,[{transform:'translateY(0)'},{transform:'translateY(-14px)'}],67.6,1.2,'ease-in-out',{o:{iterations:4,direction:'alternate'}});
+const wm=H(`<div class="abs num a" style="left:0;right:0;top:690px;text-align:center;font-size:150px;line-height:1;letter-spacing:-.05em">InMove</div>`);
+s.appendChild(wm);inUp(wm,66.75,.8,40);
+headline(s,'La mobilità che ti|_capisce._',66.95,null,{top:880,size:84});
+const st=H(`<div class="abs" style="left:100px;width:880px;top:1150px;display:flex;gap:22px">
+  ${[['140K+','visualizzazioni','#0F1428'],['393','contatti','#F2640A'],['8+','servizi integrati','#1F55E6']].map(x=>`<div class="card a" style="position:relative;flex:1;height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:36px"><div class="num sv" style="font-size:74px;color:${x[2]}">${x[0]}</div><div style="font:600 25px Inter;opacity:.55;margin-top:6px">${x[1]}</div></div>`).join('')}
+</div>`);
+s.appendChild(st);
+const cards=st.querySelectorAll('.card');
+A(cards,[{opacity:0,transform:'translateY(50px) scale(.9)'},{opacity:1,transform:'none'}],67.6,.7,EB,{stagger:.14});
+const sv=st.querySelectorAll('.sv');
+counter(sv[0],67.6,68.8,0,140,v=>Math.round(v)+'K+');
+counter(sv[1],67.75,68.95,0,393,v=>Math.round(v));
+counter(sv[2],67.9,69.1,0,8,v=>Math.round(v)+'+');
+const cta=H(`<div class="btn a" style="left:170px;top:1430px;width:740px;height:136px;font-size:40px;background:linear-gradient(145deg,#4C82FF,#1F55E6);box-shadow:0 30px 60px -20px rgba(47,107,255,.85),inset 0 2px 0 rgba(255,255,255,.3);overflow:hidden">Richiedi informazioni ${ic('arrow',44,2.8)}<div class="sh" style="position:absolute;top:0;bottom:0;width:160px;left:-220px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg)"></div></div>`);
+s.appendChild(cta);
+pop(cta,68.6,.8,0,.6);
+A(cta.querySelector('.sh'),[{transform:'translateX(0) skewX(-20deg)'},{transform:'translateX(1200px) skewX(-20deg)'}],69.5,1.1,EIO,{o:{iterations:2,endDelay:300}});
+A(cta,[{transform:'scale(1)'},{transform:'scale(1.035)'}],69.6,.7,'ease-in-out',{o:{iterations:4,direction:'alternate'}});
+const u=H(`<div class="abs a" style="left:0;right:0;top:1610px;text-align:center;font:600 32px Inter;opacity:.6;letter-spacing:.02em">inmove.app</div>`);
+s.appendChild(u);fadeIn(u,69.0,.6);
+}
+
+/* =========================================================
+   Pixel transitions (brand motif) + grain
+   ========================================================= */
+const px=H('<div id="px"></div>');stage.appendChild(px);
+const COLS=8,ROWS=15,cr=rnd(7);
+const cells=[];
+for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+  const v=cr();const col=v<.62?'#2F6BFF':v<.84?'#FF7A1A':'#0F1428';
+  const e=H(`<i style="left:${c*135}px;top:${r*130}px;background:${col}"></i>`);px.appendChild(e);cells.push([e,r,c,cr()]);
+}
+function pixelTransition(T,dir=1){
+  cells.forEach(([e,r,c,j])=>{
+    const d=((dir>0?(c+r):(COLS-1-c+ROWS-1-r))/(COLS+ROWS-2))*.26+j*.06;
+    A(e,[{transform:'scale(0) rotate(-20deg)',borderRadius:'40px'},{transform:'scale(1.06) rotate(0deg)',borderRadius:'6px'}],T+d,.24,EO);
+    A(e,[{transform:'scale(1.06) rotate(0deg)',borderRadius:'6px'},{transform:'scale(0) rotate(20deg)',borderRadius:'40px'}],T+.42+d,.26,'cubic-bezier(.55,0,1,.45)');
+  });
+}
+pixelTransition(4.98,1);
+pixelTransition(42.98,-1);
+pixelTransition(65.93,1);
+
+// grain
+const gc=document.createElement('canvas');gc.width=gc.height=256;const gx=gc.getContext('2d');const gi=gx.createImageData(256,256);const gr=rnd(99);
+for(let i=0;i<gi.data.length;i+=4){const v=gr()*255;gi.data[i]=gi.data[i+1]=gi.data[i+2]=v;gi.data[i+3]=255}
+gx.putImageData(gi,0,0);
+const grain=H(`<div id="grain" style="background-image:url(${gc.toDataURL()})"></div>`);stage.appendChild(grain);
+stage.appendChild(H('<div id="vig"></div>'));
+HOOKS.push(t=>{const f=Math.floor(t*30);const g=rnd(f+3);grain.style.transform=`translate(${Math.floor(g()*100)}px,${Math.floor(g()*100)}px)`});
+
+/* =========================================================
+   Scrubbing API (used by the renderer) + live preview
+   ========================================================= */
+const ANIMS=document.getAnimations();ANIMS.forEach(a=>a.pause());
+window.renderAt=t=>{ANIMS.forEach(a=>{a.currentTime=t*1000});HOOKS.forEach(h=>h(t));};
+window.TOTAL=TOTAL;
+if(!location.search.includes('render')){
+  // live preview: plays in real time, scaled to fit the window
+  document.documentElement.style.cssText='width:auto;height:auto;overflow:hidden;background:#111';
+  document.body.style.cssText='width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden';
+  const sc=Math.min(innerWidth/1080,innerHeight/1920);stage.style.transform=`scale(${sc})`;stage.style.flex='none';
+  stage.style.margin=`${-(1920*(1-sc))/2}px ${-(1080*(1-sc))/2}px`;
+  const t0=performance.now();(function loop(){const t=((performance.now()-t0)/1000)%TOTAL;renderAt(t);requestAnimationFrame(loop)})();
+}
+</script>
+</body>
+</html>
