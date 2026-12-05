@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>InMove — mockup profilo Instagram</title>
+<style>
+:root{--blue:#2F6BFF;--orange:#FF7A1A;--ink:#0F1428;--cream:#F6F1E7;--navy:#0B1124;--green:#1FBF75;--teal:#12B5A6;--yellow:#FFC23D;--red:#E0283A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E9E5DC;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#0A0A0A;display:flex;justify-content:center;padding:0}
+#app{width:430px;background:#fff;min-height:100vh}
+svg.i{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.sb{height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;font:600 16px Inter}
+.top{height:48px;display:flex;align-items:center;padding:0 16px;gap:8px}
+.top .h{font:700 21px Inter;letter-spacing:-.01em;flex:1;display:flex;align-items:center;gap:4px}
+.prof{display:flex;align-items:center;gap:22px;padding:10px 16px 4px}
+.av{width:92px;height:92px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#2F6BFF,#6E98FF,#FF7A1A,#FFC23D,#2F6BFF);flex:none}
+.av>div{width:100%;height:100%;border-radius:50%;background:#fff;padding:3px}
+.av>div>div{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#FFF8EC,#F6F1E7);display:flex;align-items:center;justify-content:center}
+.stats{flex:1;display:flex;justify-content:space-around;text-align:center}
+.stats b{display:block;font:700 18px Inter}
+.stats span{font:400 14px Inter}
+.bio{padding:6px 16px 0;font:400 14px/1.4 Inter}
+.bio .n{font-weight:700}
+.bio .cat{color:#737373}
+.bio a{color:#00376B;font-weight:600;text-decoration:none}
+.btns{display:flex;gap:6px;padding:12px 16px 0}
+.btns div{flex:1;height:34px;border-radius:9px;background:#EFEFEF;display:flex;align-items:center;justify-content:center;font:600 14px Inter}
+.btns .p{background:var(--blue);color:#fff}
+.btns .sq{flex:none;width:34px}
+.hls{display:flex;gap:14px;padding:16px 16px 10px;overflow:hidden}
+.hl{width:66px;flex:none;text-align:center;font:400 12px Inter}
+.hl .c{width:66px;height:66px;border-radius:50%;padding:2px;border:1.5px solid #DBDBDB;margin-bottom:5px}
+.hl .c>div{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+.tabs{display:flex;border-top:1px solid #EFEFEF;margin-top:6px}
+.tabs div{flex:1;height:46px;display:flex;align-items:center;justify-content:center;color:#A0A0A0}
+.tabs .on{color:#000;box-shadow:inset 0 -1.5px 0 #000}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.post{position:relative;aspect-ratio:3/4;overflow:hidden;padding:12px 11px}
+.post .badge{position:absolute;top:8px;right:8px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+.d{background:radial-gradient(140px 140px at 15% 0%,rgba(47,107,255,.45),transparent 70%),linear-gradient(180deg,#0E1630,#070B17);color:#fff}
+.l{background:radial-gradient(140px 140px at 100% 100%,rgba(255,122,26,.18),transparent 70%),var(--cream);color:var(--ink)}
+.kk{font:700 7.5px Inter;letter-spacing:.18em;text-transform:uppercase;opacity:.6}
+.d .kk{color:#9DBBFF;opacity:1}.l .kk{color:var(--blue);opacity:1}
+.tt{font:800 16.5px/1.05 "Inter Display",Inter;letter-spacing:-.03em;margin-top:5px}
+.cb{background:linear-gradient(100deg,#4C82FF,#9DBBFF);-webkit-background-clip:text;color:transparent}
+.l .cb{background:linear-gradient(100deg,#2F6BFF,#6E98FF);-webkit-background-clip:text}
+.co{background:linear-gradient(100deg,#FF6A00,#FFA25C);-webkit-background-clip:text;color:transparent}
+.mc{position:absolute;left:10px;right:10px;bottom:10px;border-radius:12px;padding:8px}
+.l .mc{background:#fff;box-shadow:0 8px 18px -8px rgba(15,20,40,.35)}
+.d .mc{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.ico{display:inline-flex;align-items:center;justify-content:center;color:#fff;border-radius:7px}
+.g-blue{background:linear-gradient(145deg,#4C82FF,#1F55E6)}.g-orange{background:linear-gradient(145deg,#FF9A45,#F2640A)}
+.g-teal{background:linear-gradient(145deg,#2CCFBF,#0B9488)}.g-yellow{background:linear-gradient(145deg,#FFC84D,#F2A100)}
+.g-green{background:linear-gradient(145deg,#3ED68E,#139E5E)}.g-red{background:linear-gradient(145deg,#FF6B6B,#E0283A)}
+.row{display:flex;align-items:center;gap:5px;font:600 8.5px Inter}
+.row+.row{margin-top:5px}
+.row .r{margin-left:auto;font-weight:700}
+.nav{height:62px;background:#fff;border-top:1px solid #EFEFEF;display:flex;justify-content:space-around;align-items:center;padding-bottom:8px}
+.note{width:430px;margin:0 auto;padding:10px 16px 16px;background:#fff;font:400 11px Inter;color:#8E8E8E;text-align:center}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="shared.js"></script>
+<script>
+const I=(n,s=24,w=2)=>`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" style="stroke-width:${w}">${IC[n]}</svg>`;
+// icone UI aggiuntive (stile generico)
+Object.assign(IC,{
+ grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
+ reel:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="m10 12 5 3-5 3z"/>',
+ tag:'<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="10" r="3"/><path d="M7 20c1-3 3-4 5-4s4 1 5 4"/>',
+ home:'<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+ plus:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>',
+ menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+ heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+ adduser:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M19 8v6M16 11h6"/>',
+ chev:'<path d="m6 9 6 6 6-6"/>',
+ multi:'<rect x="7" y="7" width="14" height="14" rx="2"/><path d="M17 3H5a2 2 0 0 0-2 2v12"/>',
+});
+const hl=[['spark','Chiedi AI','g-blue'],['nav','Percorsi','g-orange'],['wallet','Wallet','g-teal'],['alert','Avvisi','g-red'],['walk','Stazione','g-yellow'],['plane','Voli','g-blue'],['pin','Aeroporto','g-orange'],['leaf','CO₂','g-green']];
+
+const mini=(n,c,s=16)=>`<span class="ico ${c}" style="width:${s}px;height:${s}px">${I(n,s*.62,2.4)}</span>`;
+const posts=[
+ // riga 1
+ {t:'d',b:'reel',h:`<div class="kk">Video · 72 s</div><div class="tt">La mobilità che ti <span class="co">capisce.</span></div>
+   <div style="position:absolute;left:0;right:0;top:78px;display:flex;justify-content:center">${logo(46)}</div>
+   <div class="mc" style="text-align:center;font:700 9px Inter;padding:7px;background:linear-gradient(145deg,#4C82FF,#1F55E6)!important;box-shadow:none">▶ Guarda il video</div>`},
+ {t:'l',b:'multi',h:`<div class="kk">01 · Chiedi</div><div class="tt"><span class="cb">Chiedi,</span> come a una persona.</div>
+   <div class="mc"><div style="margin-left:auto;width:82%;background:linear-gradient(145deg,#4C82FF,#1F55E6);color:#fff;font:500 7.5px/1.3 Inter;padding:5px 7px;border-radius:9px 9px 2px 9px">Devo essere in Centrale alle 9. Il modo più veloce?</div>
+   <div style="width:82%;background:#F2EDE3;font:500 7.5px/1.3 Inter;padding:5px 7px;border-radius:9px 9px 9px 2px;margin-top:5px">Ci penso io. Arrivi alle <b>8:52</b>.</div></div>`},
+ {t:'d',h:`<div class="kk">Il problema</div><div class="tt">Da <span class="co">6 app</span> a <span class="cb">una.</span></div>
+   <div style="position:absolute;left:12px;right:12px;top:82px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;justify-items:center">
+   ${[['bus','g-blue'],['train','g-orange'],['bike','g-teal'],['scooter','g-yellow'],['map','g-green'],['ticket','g-red']].map(x=>mini(x[0],x[1],30)).join('')}</div>
+   <div style="position:absolute;bottom:8px;left:0;right:0;text-align:center;font:800 26px 'Inter Display';color:#FF8A30">6 → 1</div>`},
+ // riga 2
+ {t:'d',b:'multi',h:`<div class="kk">02 · Pianifica</div><div class="tt">Bus, treno e bici in un <span class="cb">solo</span> percorso.</div>
+   <div class="mc">${[['bus','Bus 14','8:12','g-blue'],['train','Treno R','8:27','g-orange'],['bike','Bike sharing','8:43','g-teal']].map(r=>`<div class="row">${mini(r[0],r[3])}${r[1]}<span class="r">${r[2]}</span></div>`).join('')}</div>`},
+ {t:'l',h:`<div class="kk">03 · Paga</div><div class="tt">Un <span class="cb">solo</span> pagamento.</div>
+   <div class="mc"><div class="row">Bus 14<span class="r">€ 1,50</span></div><div class="row">Treno R<span class="r">€ 2,40</span></div><div class="row">Bike<span class="r">€ 0,90</span></div>
+   <div class="row" style="border-top:1px dashed #DDD5C5;padding-top:4px;font-size:10px">Totale<span class="r">€ 4,80</span></div>
+   <div style="margin-top:5px;border-radius:99px;background:linear-gradient(145deg,#3ED68E,#139E5E);color:#fff;font:700 8px Inter;text-align:center;padding:4px">✓ Pagato</div></div>`},
+ {t:'d',b:'reel',h:`<div class="kk">04 · Viaggia</div><div class="tt">Sciopero? Ricalcola <span class="cb">da solo.</span></div>
+   <svg style="position:absolute;left:10px;bottom:10px" width="122" height="96" viewBox="0 0 122 96"><rect width="122" height="96" rx="12" fill="#141D36"/>
+   ${[24,48,72].map(y=>`<line x1="0" x2="122" y1="${y}" y2="${y}" stroke="#1E2949" stroke-width="7"/>`).join('')}${[30,61,92].map(x=>`<line y1="0" y2="96" x1="${x}" x2="${x}" stroke="#1E2949" stroke-width="7"/>`).join('')}
+   <path d="M30 84V48H61V24H92" fill="none" stroke="#FF4D4F" stroke-width="3" stroke-dasharray="1 5" stroke-linecap="round"/><path d="M30 84V72H92V24" fill="none" stroke="#5B8CFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+   <circle cx="92" cy="24" r="5" fill="#FFC23D"/><circle cx="30" cy="84" r="5" fill="#fff" stroke="#2F6BFF" stroke-width="3"/><circle cx="61" cy="36" r="6" fill="#FF4D4F"/></svg>`},
+ // riga 3
+ {t:'l',b:'multi',h:`<div class="kk">05 · Stazione</div><div class="tt">Ti guida <span class="co">dentro</span> la stazione.</div>
+   <div class="mc" style="padding:7px"><div style="display:flex;gap:3px">${[1,2,3,4,5,6,7].map(n=>`<div style="flex:1;height:34px;border-radius:4px;border:1px solid ${n==7?'#2F6BFF':'#DCD2C0'};background:${n==7?'rgba(47,107,255,.12)':'#fff'};font:700 6px Inter;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px">${n}</div>`).join('')}</div>
+   <div style="margin-top:6px;display:inline-flex;align-items:center;gap:3px;font:700 8px Inter;color:#2F6BFF">${I('walk',10,2.4)} Binario 7 · 2 min</div></div>`},
+ {t:'d',h:`<div class="kk">06 · Vola</div><div class="tt">E prenoti anche <span class="co">il volo.</span></div>
+   <div class="mc" style="background:#fff!important;color:#0F1428;box-shadow:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;font:800 15px 'Inter Display'">TSF<span style="color:#2F6BFF">${I('plane',12,2)}</span>FCO</div>
+    <div style="display:flex;justify-content:space-between;font:600 7px Inter;opacity:.6;margin-top:3px"><span>12 dic</span><span>14:35</span><span>B3</span><span>12A</span></div>
+    <div style="height:16px;margin-top:5px;background:repeating-linear-gradient(90deg,#0F1428 0 1.5px,transparent 1.5px 3px,#0F1428 3px 5px,transparent 5px 6.5px)"></div></div>`},
+ {t:'l',b:'reel',h:`<div class="kk">07 · Aeroporto</div><div class="tt">Ti <span class="cb">localizza</span> al metro.</div>
+   <div style="position:absolute;left:0;right:0;top:86px;display:flex;justify-content:center"><div style="position:relative;width:70px;height:70px;border-radius:50%;background:rgba(47,107,255,.14);display:flex;align-items:center;justify-content:center"><div style="width:26px;height:26px;border-radius:50%;background:rgba(47,107,255,.25);display:flex;align-items:center;justify-content:center"><div style="width:12px;height:12px;border-radius:50%;background:#2F6BFF;border:2.5px solid #fff"></div></div></div></div>
+   <div class="mc" style="text-align:center;font:700 8.5px Inter;padding:6px;background:linear-gradient(145deg,#3ED68E,#139E5E)!important;color:#fff">✓ Al gate B6 · ±2 m</div>`},
+ // riga 4
+ {t:'d',h:`<div class="kk">08 · Impatto</div><div class="tt">Quanta <span class="cb">CO₂</span> risparmi.</div>
+   <div style="position:absolute;left:0;right:0;top:80px;text-align:center;font:800 40px 'Inter Display';letter-spacing:-.03em;background:linear-gradient(180deg,#6BF0AE,#16A866);-webkit-background-clip:text;color:transparent">−1,2</div>
+   <div style="position:absolute;left:0;right:0;top:124px;text-align:center;font:500 7.5px Inter;opacity:.7">kg di CO₂ a ogni tragitto</div>
+   <div class="mc" style="padding:7px"><div style="height:5px;border-radius:3px;background:linear-gradient(90deg,#E0283A,#FF6B6B)"></div><div style="height:5px;width:43%;border-radius:3px;background:linear-gradient(90deg,#139E5E,#3ED68E);margin-top:5px"></div></div>`},
+ {t:'l',h:`<div class="kk">Community</div><div class="tt">Grazie a <span class="co">tutti voi.</span></div>
+   <div style="position:absolute;left:10px;right:10px;bottom:10px;display:grid;gap:5px">${[['140K+','visualizzazioni','#0F1428'],['393','contatti','#F2640A'],['8+','servizi integrati','#1F55E6']].map(x=>`<div style="background:#fff;border-radius:9px;padding:4px 8px;display:flex;align-items:baseline;gap:5px;box-shadow:0 6px 14px -8px rgba(15,20,40,.35)"><b style="font:800 14px 'Inter Display';color:${x[2]}">${x[0]}</b><span style="font:600 7px Inter;opacity:.6">${x[1]}</span></div>`).join('')}</div>`},
+ {t:'d',h:`<div class="kk">La soluzione</div><div class="tt">Ecco <span class="cb">InMove.</span></div>
+   <div style="position:absolute;left:0;right:0;top:74px;display:flex;justify-content:center">${logo(40)}</div>
+   <div class="mc" style="text-align:center;font:700 8.5px Inter;padding:7px;background:linear-gradient(145deg,#4C82FF,#1F55E6)!important;box-shadow:none">Richiedi informazioni →</div>`},
+];
+
+document.getElementById('app').innerHTML=`
+ <div class="sb"><span>9:41</span><span style="display:flex;gap:6px;align-items:center"><span style="display:inline-flex;gap:2px;align-items:flex-end"><i style="width:3px;height:4px;background:#000;border-radius:1px"></i><i style="width:3px;height:6px;background:#000;border-radius:1px"></i><i style="width:3px;height:8px;background:#000;border-radius:1px"></i><i style="width:3px;height:10px;background:#000;border-radius:1px"></i></span><span style="display:inline-block;width:24px;height:12px;border:1.5px solid #000;border-radius:3px;position:relative"><i style="position:absolute;inset:1.5px;right:5px;background:#000;border-radius:1px"></i></span></span></div>
+ <div class="top"><div class="h">inmove.app ${I('chev',16,2.4)}</div>${I('plus',26,1.8)}<span style="width:14px"></span>${I('menu',26,1.8)}</div>
+ <div class="prof">
+  <div class="av"><div><div>${logo(46)}</div></div></div>
+  <div class="stats"><div><b>12</b><span>post</span></div><div><b>2.480</b><span>follower</span></div><div><b>186</b><span>seguiti</span></div></div>
+ </div>
+ <div class="bio">
+  <div class="n">InMove</div>
+  <div class="cat">App di mobilità</div>
+  <div>La mobilità che ti capisce. 🧭<br>🚌🚆🚲✈️ Bus, treno, bici e voli in un’unica app<br>💬 Chiedi all’AI · 💳 Paga con un tocco<br>👇 Richiedi informazioni</div>
+  <a>🔗 inmove.app</a>
+ </div>
+ <div class="btns"><div class="p">Segui</div><div>Messaggio</div><div>Contatta</div><div class="sq">${I('adduser',16,2)}</div></div>
+ <div class="hls">${hl.map(h=>`<div class="hl"><div class="c"><div class="${h[2]}">${I(h[0],26,2)}</div></div>${h[1]}</div>`).join('')}</div>
+ <div class="tabs"><div class="on">${I('grid',24,1.8)}</div><div>${I('reel',24,1.8)}</div><div>${I('tag',24,1.8)}</div></div>
+ <div class="grid">${posts.map(p=>`<div class="post ${p.t}">${p.h}${p.b?`<div class="badge">${I(p.b,16,2)}</div>`:''}</div>`).join('')}</div>
+ <div class="nav">${['home','search','plus','reel'].map(n=>I(n,26,1.9)).join('')}<div style="width:28px;height:28px;border-radius:50%;border:1.5px solid #000;display:flex;align-items:center;justify-content:center;background:#F6F1E7">${logo(14)}</div></div>`;
+</script>
+</body>
+</html>
