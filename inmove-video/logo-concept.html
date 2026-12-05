@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>InMove — proposte per il nuovo logo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1600px;background:#F6F1E7;font-family:Inter,sans-serif;color:#0F1428;-webkit-font-smoothing:antialiased;padding:70px 70px 80px}
+h1{font:800 64px "Inter Display";letter-spacing:-.035em}
+h1 span{background:linear-gradient(100deg,#FF6A00,#FFA25C);-webkit-background-clip:text;color:transparent}
+.sub{font:500 24px Inter;opacity:.6;margin-top:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:50px}
+.card{background:#fff;border-radius:36px;padding:38px;box-shadow:0 0 0 1.5px rgba(15,20,40,.06),0 30px 60px -30px rgba(15,20,40,.3);display:flex;flex-direction:column;gap:24px}
+.n{font:700 18px Inter;letter-spacing:.2em;color:#2F6BFF;text-transform:uppercase}
+.t{font:800 38px "Inter Display";letter-spacing:-.03em;margin-top:4px}
+.d{font:400 21px/1.45 Inter;opacity:.7}
+.show{display:flex;align-items:center;gap:26px}
+.big{flex:1;height:250px;border-radius:26px;background:#F6F1E7;display:flex;align-items:center;justify-content:center;gap:22px}
+.big svg{width:150px;height:150px}
+.wm{font:800 64px "Inter Display";letter-spacing:-.045em}
+.wm.lo{text-transform:lowercase}
+.side{display:flex;flex-direction:column;align-items:center;gap:16px}
+.app{width:130px;height:130px;border-radius:32px;background:linear-gradient(145deg,#4C82FF,#1F55E6);display:flex;align-items:center;justify-content:center;box-shadow:0 18px 30px -14px rgba(47,107,255,.7)}
+.app svg{width:84px;height:84px}
+.app.dk{background:linear-gradient(160deg,#18203A,#0B1124)}
+.sm{display:flex;gap:14px;align-items:center}
+.sm svg{width:32px;height:32px}.sm svg.s2{width:20px;height:20px}
+.cap{font:600 14px Inter;opacity:.45}
+.tags{display:flex;gap:10px;flex-wrap:wrap}
+.tags span{font:600 17px Inter;padding:7px 16px;border-radius:99px;background:#F2EDE3}
+.light{--m:#2F6BFF;--k:#fff;--a:#FF7A1A;--t:#12B5A6;--i:#0F1428}
+.onblue{--m:#fff;--k:#2F6BFF;--a:#FF9A45;--t:#7FE0D5;--i:#fff}
+.ondark{--m:#fff;--k:#0B1124;--a:#FF7A1A;--t:#2CCFBF;--i:#fff}
+.reco{border:3px solid #2F6BFF}
+.badge{display:inline-block;margin-left:12px;font:700 15px Inter;letter-spacing:.06em;color:#fff;background:#2F6BFF;padding:5px 12px;border-radius:99px;vertical-align:middle;text-transform:uppercase}
+</style></head><body>
+<h1>Nuovo logo InMove: <span>6 direzioni</span></h1>
+<div class="sub">Obiettivo: un segno più semplice dell’attuale (pin + M + montagna + strada + razzo), leggibile anche a 20 px e coerente con il video.</div>
+<div class="grid" id="g"></div>
+<script>
+const L={
+route:`<path d="M20 80V28l30 32 30-32v52" fill="none" stroke="var(--m)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="20" cy="80" r="8" fill="var(--k)" stroke="var(--m)" stroke-width="5"/><circle cx="50" cy="60" r="6.5" fill="var(--k)" stroke="var(--m)" stroke-width="4.5"/><circle cx="80" cy="80" r="10" fill="var(--a)"/>`,
+pin:`<path d="M50 6C29 6 15 21 15 41c0 23 27 43 35 53 8-10 35-30 35-53C85 21 71 6 50 6Z" fill="var(--m)"/>
+ <polygon points="33,45 68,28 52,64 48,49" fill="var(--k)"/><circle cx="68" cy="28" r="6" fill="var(--a)"/>`,
+merge:`<path d="M10 26C36 26 40 50 60 50" fill="none" stroke="var(--m)" stroke-width="9" stroke-linecap="round"/>
+ <path d="M10 50H60" fill="none" stroke="var(--a)" stroke-width="9" stroke-linecap="round"/>
+ <path d="M10 74C36 74 40 50 60 50" fill="none" stroke="var(--t)" stroke-width="9" stroke-linecap="round"/>
+ <path d="M58 50H84" stroke="var(--i)" stroke-width="13" stroke-linecap="round"/><circle cx="88" cy="50" r="9" fill="var(--a)"/>`,
+bubble:`<path d="M20 12h60a12 12 0 0 1 12 12v38a12 12 0 0 1-12 12H46L28 90V74h-8A12 12 0 0 1 8 62V24a12 12 0 0 1 12-12Z" fill="var(--m)"/>
+ <path d="M24 58c14 0 12-26 26-26s12 18 26 0" fill="none" stroke="var(--k)" stroke-width="6" stroke-linecap="round" stroke-dasharray=".1 11"/>
+ <circle cx="24" cy="58" r="6" fill="var(--k)"/><circle cx="76" cy="32" r="7.5" fill="var(--a)"/>`,
+mono:`<path d="M20 48v32" stroke="var(--i)" stroke-width="11" stroke-linecap="round"/><circle cx="20" cy="26" r="8.5" fill="var(--a)"/>
+ <path d="M38 80V56a12 12 0 0 1 24 0v24M62 56a12 12 0 0 1 24 0v24" fill="none" stroke="var(--m)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`,
+pixel:(()=>{const c=[[0,0],[4,0],[0,1],[1,1],[3,1],[4,1],[0,2],[2,2],[4,2],[0,3],[4,3],[0,4],[4,4]];
+ return c.map(([x,y])=>`<rect x="${8+x*17.5}" y="${8+y*17.5}" width="15" height="15" rx="4" fill="${x===4&&y===0?'var(--a)':'var(--m)'}"/>`).join('')
+ +`<rect x="96" y="8" width="9" height="9" rx="2.5" fill="var(--a)" opacity=".6"/><rect x="108" y="10" width="5" height="5" rx="1.5" fill="var(--a)" opacity=".35"/>`})(),
+};
+const C=[
+ ['route','La M è un percorso','Una sola linea continua, come una linea della metro: due fermate e il punto d’arrivo arancione. Racconta “un solo percorso” ed è semplicissima da animare: la linea si disegna come nel video.',['Minimal','Animabile','Trasporti'],'InMove',1],
+ ['pin','Pin in movimento','Il segnaposto resta (continuità con il logo attuale), ma dentro c’è la freccia di navigazione al posto di M, montagna e strada. Riconoscibile subito come app di mappe/mobilità.',['Continuità','Mappe','Icona forte'],'InMove',0],
+ ['merge','Tante linee, una strada','Tre linee colorate (bus, treno, bici) che confluiscono in una. È il messaggio del video, “da 6 app a una”, in un solo segno. Usa i colori dei mezzi già presenti nell’app.',['Intermodale','Storytelling','Colori brand'],'InMove',0],
+ ['bubble','Chiedi e vai','Un fumetto di chat con dentro un percorso tratteggiato: mette al centro l’assistente AI (“Chiedi, come a una persona”). Distingue InMove dalle classiche app di mappe.',['AI','Conversazione','Distintivo'],'InMove',0],
+ ['mono','Monogramma “im”','“i” e “m” minuscole: il puntino della i è la tua posizione, gli archi della m sono il percorso. Wordmark tutto minuscolo, più amichevole e moderno.',['Tipografico','Amichevole','Wordmark'],'inmove',0],
+ ['pixel','M a pixel','La M costruita con i quadratini del brand, gli stessi delle transizioni del video. Un pixel arancione “parte” verso destra: movimento e tecnologia.',['Digitale','Coerente col video','Giovane'],'InMove',0],
+];
+const sv=(k,cls='')=>`<svg viewBox="0 0 ${k==='pixel'?116:100} 100" class="${cls}" style="overflow:visible">${L[k]}</svg>`;
+document.getElementById('g').innerHTML=C.map((c,i)=>`<div class="card ${c[5]?'reco':''}">
+ <div><div class="n">Proposta ${i+1}</div><div class="t">${c[1]}${c[5]?'<span class="badge">Consigliata</span>':''}</div></div>
+ <div class="show">
+  <div class="big light">${sv(c[0])}<div class="wm ${c[4]==='inmove'?'lo':''}">${c[4]}</div></div>
+  <div class="side"><div class="app onblue">${sv(c[0])}</div>
+   <div class="sm"><span class="light">${sv(c[0])}</span><span class="light">${sv(c[0],'s2')}</span><span class="app dk ondark" style="width:40px;height:40px;border-radius:11px;box-shadow:none">${sv(c[0],'s2')}</span></div>
+   <div class="cap">icona app · 32 px · 20 px</div></div>
+ </div>
+ <div class="d">${c[2]}</div>
+ <div class="tags">${c[3].map(x=>`<span>${x}</span>`).join('')}</div>
+</div>`).join('');
+</script></body></html>
