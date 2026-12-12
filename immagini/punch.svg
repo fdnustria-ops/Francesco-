@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <radialGradient id="sun" cx="50%" cy="42%" r="55%">
+      <stop offset="0" stop-color="#ffe9b8"/>
+      <stop offset="0.6" stop-color="#f7c58a"/>
+      <stop offset="1" stop-color="#e98f6a"/>
+    </radialGradient>
+    <radialGradient id="fur" cx="45%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#c9b29a"/>
+      <stop offset="1" stop-color="#8a7260"/>
+    </radialGradient>
+    <radialGradient id="face" cx="50%" cy="40%" r="60%">
+      <stop offset="0" stop-color="#f7b6a8"/>
+      <stop offset="1" stop-color="#e0857a"/>
+    </radialGradient>
+    <radialGradient id="plush" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#ffa24d"/>
+      <stop offset="1" stop-color="#d4621c"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Sfondo -->
+  <rect width="800" height="1000" fill="#2d3a5c"/>
+  <circle cx="400" cy="440" r="340" fill="url(#sun)"/>
+  <g fill="none" stroke="#ffe9b8" stroke-width="3" opacity="0.35">
+    <circle cx="400" cy="440" r="370"/>
+    <circle cx="400" cy="440" r="395" stroke-dasharray="4 14"/>
+  </g>
+  <!-- Stelline -->
+  <g fill="#ffe9b8">
+    <circle cx="90" cy="110" r="4"/><circle cx="700" cy="90" r="5"/>
+    <circle cx="730" cy="300" r="3"/><circle cx="60" cy="380" r="3"/>
+    <path d="M140 210 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z"/>
+    <path d="M660 190 l5 11 11 5 -11 5 -5 11 -5 -11 -11 -5 11 -5z"/>
+  </g>
+
+  <!-- Prato/terreno -->
+  <path d="M0 820 Q200 770 400 800 T800 790 V1000 H0z" fill="#3f6b4f"/>
+  <path d="M0 860 Q250 820 450 850 T800 840 V1000 H0z" fill="#335a42"/>
+
+  <!-- ===== PELUCHE ORANGO (a destra, abbracciato) ===== -->
+  <g>
+    <!-- corpo peluche -->
+    <ellipse cx="500" cy="640" rx="150" ry="170" fill="url(#plush)"/>
+    <!-- ciuffi pelo -->
+    <g stroke="#b9500f" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.6">
+      <path d="M420 560 q10 20 0 40"/><path d="M560 580 q-10 20 0 40"/>
+      <path d="M480 700 q10 20 0 40"/><path d="M590 680 q-10 20 0 40"/>
+    </g>
+    <!-- testa peluche -->
+    <ellipse cx="560" cy="440" rx="115" ry="105" fill="url(#plush)"/>
+    <path d="M470 380 q30 -50 90 -45 q60 5 85 50 q-40 -25 -90 -22 q-50 3 -85 17z" fill="#c4581a"/>
+    <!-- muso peluche -->
+    <ellipse cx="575" cy="470" rx="68" ry="58" fill="#f2c79a"/>
+    <ellipse cx="575" cy="490" rx="40" ry="22" fill="#e9b182"/>
+    <circle cx="545" cy="440" r="11" fill="#2a1a12"/>
+    <circle cx="605" cy="440" r="11" fill="#2a1a12"/>
+    <circle cx="548" cy="436" r="3.5" fill="#fff"/>
+    <circle cx="608" cy="436" r="3.5" fill="#fff"/>
+    <path d="M560 505 q15 12 30 0" stroke="#7a3d1b" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="566" cy="484" r="4" fill="#7a3d1b"/><circle cx="584" cy="484" r="4" fill="#7a3d1b"/>
+    <!-- braccio lungo del peluche che avvolge la scimmietta -->
+    <path d="M430 560 Q300 600 270 700 Q260 740 300 745 Q330 745 340 710 Q360 640 450 620z" fill="url(#plush)"/>
+    <ellipse cx="290" cy="735" rx="28" ry="22" fill="#e9b182"/>
+    <!-- gamba peluche -->
+    <ellipse cx="560" cy="800" rx="70" ry="38" fill="#d4621c"/>
+    <ellipse cx="610" cy="808" rx="30" ry="22" fill="#e9b182"/>
+  </g>
+
+  <!-- ===== PUNCH LA SCIMMIETTA ===== -->
+  <g>
+    <!-- coda -->
+    <path d="M250 760 q-60 10 -70 -30" stroke="#8a7260" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <!-- corpo -->
+    <ellipse cx="350" cy="660" rx="105" ry="125" fill="url(#fur)"/>
+    <!-- texture pelo -->
+    <g stroke="#6f5a4a" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.55">
+      <path d="M300 600 l-8 14"/><path d="M330 590 l-6 14"/><path d="M380 600 l6 14"/>
+      <path d="M290 680 l-8 14"/><path d="M400 690 l8 12"/><path d="M340 720 l0 14"/>
+    </g>
+    <!-- gambe -->
+    <ellipse cx="300" cy="775" rx="55" ry="35" fill="#8a7260"/>
+    <ellipse cx="400" cy="785" rx="50" ry="32" fill="#8a7260"/>
+    <ellipse cx="270" cy="790" rx="26" ry="16" fill="#e8a596"/>
+    <ellipse cx="430" cy="800" rx="24" ry="15" fill="#e8a596"/>
+
+    <!-- testa -->
+    <g>
+      <!-- pelo arruffato della testa -->
+      <path d="M220 450
+               q-10 -40 20 -70 q-5 -35 35 -50 q15 -35 60 -30 q30 -30 70 -5
+               q45 -5 60 35 q40 15 30 55 q30 30 10 70
+               q15 50 -30 85 q-40 45 -120 40 q-80 5 -120 -45 q-35 -40 -15 -85z"
+            fill="url(#fur)"/>
+      <!-- ciuffo in cima -->
+      <path d="M330 300 q10 -35 35 -40 q-8 20 5 38 q12 -22 35 -20 q-15 15 -12 35z" fill="#a08a76"/>
+      <!-- orecchie -->
+      <ellipse cx="215" cy="470" rx="28" ry="34" fill="#e0857a"/>
+      <ellipse cx="215" cy="470" rx="15" ry="20" fill="#c9675d"/>
+      <ellipse cx="495" cy="470" rx="28" ry="34" fill="#e0857a"/>
+      <ellipse cx="495" cy="470" rx="15" ry="20" fill="#c9675d"/>
+      <!-- faccia rosa a cuore -->
+      <path d="M355 395 q-35 -35 -80 -5 q-35 30 -20 85 q15 65 100 75 q85 -10 100 -75 q15 -55 -20 -85 q-45 -30 -80 5z"
+            fill="url(#face)"/>
+      <!-- occhi grandi e dolci -->
+      <ellipse cx="310" cy="455" rx="30" ry="34" fill="#2a1a12"/>
+      <ellipse cx="400" cy="455" rx="30" ry="34" fill="#2a1a12"/>
+      <circle cx="320" cy="442" r="11" fill="#fff"/>
+      <circle cx="410" cy="442" r="11" fill="#fff"/>
+      <circle cx="302" cy="470" r="5" fill="#fff" opacity="0.8"/>
+      <circle cx="392" cy="470" r="5" fill="#fff" opacity="0.8"/>
+      <!-- sopracciglia preoccupate -->
+      <path d="M282 410 q22 -14 45 -2" stroke="#b5655b" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M383 408 q23 -12 45 2" stroke="#b5655b" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <!-- naso -->
+      <circle cx="347" cy="505" r="5" fill="#a5524a"/>
+      <circle cx="363" cy="505" r="5" fill="#a5524a"/>
+      <!-- bocca -->
+      <path d="M335 528 q20 14 40 0" stroke="#a5524a" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <!-- guance -->
+      <ellipse cx="275" cy="505" rx="18" ry="10" fill="#ff8f8f" opacity="0.55"/>
+      <ellipse cx="435" cy="505" rx="18" ry="10" fill="#ff8f8f" opacity="0.55"/>
+    </g>
+
+    <!-- braccia che stringono il peluche -->
+    <path d="M400 600 Q470 580 500 620 Q520 650 490 665 Q460 670 450 645 Q430 630 395 650z" fill="#8a7260"/>
+    <ellipse cx="495" cy="640" rx="26" ry="20" fill="#e8a596"/>
+    <path d="M300 620 Q330 700 430 700 Q470 700 470 680 Q465 660 430 665 Q360 670 340 610z" fill="#9c836f"/>
+    <ellipse cx="460" cy="682" rx="24" ry="18" fill="#e8a596"/>
+  </g>
+
+  <!-- Cuoricini -->
+  <g fill="#ff6f7d">
+    <path d="M640 300 c-10 -18 -35 -8 -25 12 l25 22 25 -22 c10 -20 -15 -30 -25 -12z"/>
+    <path d="M190 300 c-7 -12 -24 -5 -17 8 l17 15 17 -15 c7 -13 -10 -20 -17 -8z" opacity="0.8"/>
+  </g>
+
+  <!-- Titolo -->
+  <text x="400" y="935" text-anchor="middle" font-family="Georgia, serif" font-size="64"
+        font-weight="bold" fill="#ffe9b8" letter-spacing="10">PUNCH</text>
+  <text x="400" y="972" text-anchor="middle" font-family="Georgia, serif" font-size="22"
+        font-style="italic" fill="#ffe9b8" opacity="0.85">non sei mai solo</text>
+</svg>
