@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>InMove — 5 simboli astratti</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1600px;background:#F6F1E7;font-family:Inter,sans-serif;color:#0F1428;-webkit-font-smoothing:antialiased;padding:70px 70px 80px}
+h1{font:800 64px "Inter Display";letter-spacing:-.035em}
+h1 span{background:linear-gradient(100deg,#FF6A00,#FFA25C);-webkit-background-clip:text;color:transparent}
+.sub{font:500 24px Inter;opacity:.6;margin-top:10px;max-width:1300px;line-height:1.4}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:50px}
+.card{background:#fff;border-radius:36px;padding:38px;box-shadow:0 0 0 1.5px rgba(15,20,40,.06),0 30px 60px -30px rgba(15,20,40,.3);display:flex;flex-direction:column;gap:24px}
+.card.wide{grid-column:span 2;display:grid;grid-template-columns:690px 1fr;column-gap:40px;align-items:center}
+.card.wide .show{grid-row:span 3}
+.n{font:700 18px Inter;letter-spacing:.2em;color:#2F6BFF;text-transform:uppercase}
+.t{font:800 38px "Inter Display";letter-spacing:-.03em;margin-top:4px}
+.d{font:400 21px/1.45 Inter;opacity:.7}
+.show{display:flex;align-items:center;gap:26px}
+.big{flex:1;height:300px;border-radius:26px;background:#F6F1E7;display:flex;align-items:center;justify-content:center;gap:22px}
+.big svg{width:150px;height:150px}.big .lk{display:flex;align-items:center;gap:12px;font:800 34px "Inter Display";letter-spacing:-.04em}.big .lk svg{width:40px;height:40px}.big{flex-direction:column;gap:26px}.big .row{display:flex;gap:30px;align-items:center}.mono{--m:#0F1428;--a:#0F1428}.blue{--m:#2F6BFF;--a:#FF7A1A}
+.wm{font:800 64px "Inter Display";letter-spacing:-.045em}
+.wm b{color:#FF7A1A;font-weight:800}
+.side{display:flex;flex-direction:column;align-items:center;gap:16px}
+.app{width:130px;height:130px;border-radius:32px;background:linear-gradient(145deg,#4C82FF,#1F55E6);display:flex;align-items:center;justify-content:center;box-shadow:0 18px 30px -14px rgba(47,107,255,.7)}
+.app svg{width:80px;height:80px}
+.app.dk{background:linear-gradient(160deg,#18203A,#0B1124)}
+.sm{display:flex;gap:14px;align-items:center}
+.sm svg{width:32px;height:32px}.sm svg.s2{width:20px;height:20px}
+.cap{font:600 14px Inter;opacity:.45}
+.tags{display:flex;gap:10px;flex-wrap:wrap}
+.tags span{font:600 17px Inter;padding:7px 16px;border-radius:99px;background:#F2EDE3}
+.light{--m:#0F1428;--k:#fff;--a:#FF7A1A}
+.big.light{--k:#F6F1E7}
+.onblue{--m:#fff;--k:#2F6BFF;--a:#FF9A45}
+.ondark{--m:#fff;--k:#0B1124;--a:#FF7A1A}
+.reco{border:3px solid #2F6BFF}
+.badge{display:inline-block;margin-left:12px;font:700 15px Inter;letter-spacing:.06em;color:#fff;background:#2F6BFF;padding:5px 12px;border-radius:99px;vertical-align:middle;text-transform:uppercase}
+</style></head><body>
+<h1>Logo InMove: <span>5 simboli puri</span></h1>
+<div class="sub">Niente mezzi di trasporto: segni astratti, una sola idea ciascuno, riconoscibili anche senza il nome. Due forme al massimo, un tocco di arancio, perfetti in nero da 200 px a 16 px.</div>
+<div class="grid" id="g"></div>
+<script>
+const L={
+// 1 — Lo scarto: due mezzi dischi sfalsati
+shift:`<path d="M6 48A36 36 0 0 1 78 48Z" fill="var(--m)"/>
+ <path d="M22 56A36 36 0 0 0 94 56Z" fill="var(--a)"/>`,
+// 2 — Il pezzo che salta: cerchio con un quarto che si stacca
+piece:`<path d="M46 54L46 18A36 36 0 1 0 82 54Z" fill="var(--m)"/>
+ <path d="M56 44L92 44A36 36 0 0 0 56 8Z" fill="var(--a)"/>`,
+// 3 — Primo passo: quadrato con un solo angolo tondo, inclinato come se rotolasse
+step:`<g transform="rotate(12 50 50)"><path d="M16 16H84V50A34 34 0 0 1 50 84H16Z" fill="var(--m)"/></g>
+ <circle cx="88" cy="88" r="8" fill="var(--a)"/>`,
+// 4 — Slancio: un punto che prende velocità
+dash:`<path d="M4 58C26 56 42 26 68 26A24 24 0 0 1 68 74C50 74 34 62 4 58Z" fill="var(--m)"/>`,
+// 5 — La i in fuga: il puntino della i è già partito
+ifuga:`<rect x="26" y="40" width="22" height="50" rx="11" fill="var(--m)"/>
+ <circle cx="70" cy="22" r="14" fill="var(--a)"/>`,
+};
+const C=[
+ ['shift','Lo scarto','Un cerchio tagliato a metà: la metà inferiore è già scivolata avanti. È il momento esatto in cui qualcosa si mette in moto, ridotto a due forme. Un segno astratto e geometrico, che non somiglia a nessun altro.',['Astratto','Geometrico','Dinamico'],'InMove',1],
+ ['piece','Il pezzo che salta','Un cerchio perfetto con un quarto che si stacca e parte. Come la mela di Apple: un oggetto familiare con un solo dettaglio che “rompe” la regola e lo rende memorabile.',['Iconico','Memorabile','Una sola idea'],'InMove',0],
+ ['step','Primo passo','Un quadrato con un solo angolo arrotondato, inclinato come se stesse per rotolare. Tutto è fermo e rigido, tranne un angolo: è lì che inizia il movimento.',['Concettuale','Minimal','Originale'],'InMove',0],
+ ['dash','Slancio','Un punto che accelera e si allunga in una scia. Gesto unico e fluido, nello spirito del “segno veloce” alla Nike ma con una forma tutta sua: si disegna con un dito.',['Gestuale','Energia','Fluido'],'InMove',0],
+ ['ifuga','La i in fuga','Una i il cui puntino è già scappato in avanti: In + Move in un solo carattere. Gioco di parole visivo, simpatico e leggibile anche minuscolo.',['Ironico','Tipografico','Leggero'],'inmove',0],
+];
+const sv=(k,cls='')=>`<svg viewBox="0 0 100 100" class="${cls}" style="overflow:visible">${L[k]}</svg>`;
+document.getElementById('g').innerHTML=C.map((c,i)=>`<div class="card ${c[5]?'reco':''} ${i===4?'wide':''}">
+ <div><div class="n">Proposta ${i+1}</div><div class="t">${c[1]}${c[5]?'<span class="badge">Consigliata</span>':''}</div></div>
+ <div class="show">
+  <div class="big light">${sv(c[0])}<div class="row"><div class="lk blue">${sv(c[0])}${c[4]}</div><div class="lk mono" style="opacity:.85">${sv(c[0])}</div></div></div>
+  <div class="side"><div class="app onblue">${sv(c[0])}</div>
+   <div class="sm"><span class="light">${sv(c[0])}</span><span class="light">${sv(c[0],'s2')}</span><span class="app dk ondark" style="width:40px;height:40px;border-radius:11px;box-shadow:none">${sv(c[0],'s2')}</span></div>
+   <div class="cap">icona app · 32 px · 20 px</div></div>
+ </div>
+ <div class="d">${c[2]}</div>
+ <div class="tags">${c[3].map(x=>`<span>${x}</span>`).join('')}</div>
+</div>`).join('');
+</script></body></html>
